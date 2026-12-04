@@ -17,6 +17,7 @@
     "db:generate": "pnpm --filter @recipes/db db:generate",
     "db:migrate": "pnpm --filter @recipes/db db:migrate",
     "db:seed": "pnpm --filter @recipes/db db:seed",
+    "db:seed:recipes": "pnpm --filter @recipes/db db:seed:recipes",
     "prepare": "husky"
   },
   "devDependencies": {
