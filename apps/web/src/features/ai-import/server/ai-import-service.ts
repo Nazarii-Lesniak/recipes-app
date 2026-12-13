@@ -129,7 +129,7 @@ async function runLlmExtraction(
       ],
     });
 
-    return normalizeAiLlmRecipe(output, targetLocale);
+    return normalizeAiLlmRecipe(output);
   } catch (error) {
     console.error("AI recipe extraction failed:", error);
     throw mapAiExtractionError(error);
