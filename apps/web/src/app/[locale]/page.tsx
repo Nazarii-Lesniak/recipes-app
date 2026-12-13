@@ -20,14 +20,12 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
   const [categories, latest, popular] = await Promise.all([
     listCategories(),
     listCachedPublicRecipes({
-      locale: "all",
       difficulty: "all",
       sort: "latest",
       page: 1,
       limit: 6,
     }),
     listCachedPublicRecipes({
-      locale: "all",
       difficulty: "all",
       sort: "popular",
       page: 1,

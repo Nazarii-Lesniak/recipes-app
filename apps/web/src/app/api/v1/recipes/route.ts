@@ -33,7 +33,6 @@ export async function POST(request: Request) {
           title: inserted.title,
           username: user.username,
           slug: inserted.slug,
-          locale: inserted.locale,
         }),
       );
     }

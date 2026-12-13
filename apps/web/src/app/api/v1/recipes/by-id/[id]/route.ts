@@ -39,7 +39,6 @@ export async function PATCH(request: Request, context: { params: Promise<{ id: s
           title: updated.title,
           username: user.username,
           slug: updated.slug,
-          locale: updated.locale,
         }),
       );
     }

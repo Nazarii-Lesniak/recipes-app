@@ -19,7 +19,6 @@ export interface ModerationQueueItem {
   slug: string;
   title: string;
   description: string;
-  locale: string;
   authorUsername: string;
   createdAt: string;
   deletedAt: string | null;
@@ -38,7 +37,6 @@ export async function getModerationQueue(): Promise<ModerationQueueItem[]> {
         slug: recipes.slug,
         title: recipes.title,
         description: recipes.description,
-        locale: recipes.locale,
         authorUsername: users.username,
         authorName: users.name,
         createdAt: recipes.createdAt,
@@ -62,7 +60,6 @@ export async function getModerationQueue(): Promise<ModerationQueueItem[]> {
       slug: row.slug,
       title: row.title,
       description: row.description,
-      locale: row.locale,
       authorUsername: row.authorUsername ?? row.authorName,
       createdAt: row.createdAt.toISOString(),
       deletedAt: row.deletedAt ? row.deletedAt.toISOString() : null,
@@ -125,7 +122,6 @@ export async function listDeletedArchive(): Promise<ModerationQueueItem[]> {
         slug: recipes.slug,
         title: recipes.title,
         description: recipes.description,
-        locale: recipes.locale,
         authorUsername: users.username,
         authorName: users.name,
         createdAt: recipes.createdAt,
@@ -142,7 +138,6 @@ export async function listDeletedArchive(): Promise<ModerationQueueItem[]> {
       slug: row.slug,
       title: row.title,
       description: row.description,
-      locale: row.locale,
       authorUsername: row.authorUsername ?? row.authorName,
       createdAt: row.createdAt.toISOString(),
       deletedAt: row.deletedAt ? row.deletedAt.toISOString() : null,

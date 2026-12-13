@@ -26,7 +26,6 @@ describe("AI import validation and SSRF guards", () => {
         mode: "url",
         url: "https://example.com/recipe",
         targetLocale: "uk",
-        keepOriginalLanguage: false,
       }).success,
     ).toBe(true);
 
@@ -34,7 +33,6 @@ describe("AI import validation and SSRF guards", () => {
       aiImportRequestSchema.safeParse({
         mode: "url",
         targetLocale: "uk",
-        keepOriginalLanguage: false,
       }).success,
     ).toBe(false);
   });
@@ -45,7 +43,6 @@ describe("AI import validation and SSRF guards", () => {
         mode: "url",
         url: "http://127.0.0.1:8080/internal",
         targetLocale: "uk",
-        keepOriginalLanguage: false,
       }),
     ).rejects.toBeInstanceOf(HttpError);
   });
@@ -60,7 +57,6 @@ describe("AI import validation and SSRF guards", () => {
         mode: "image",
         imageDataUrl: "data:image/png;not-base64,abc",
         targetLocale: "uk",
-        keepOriginalLanguage: false,
       }),
     ).rejects.toMatchObject({
       status: 400,
@@ -113,7 +109,6 @@ describe("Telegram moderation webhook graceful fallback", () => {
         title: "Борщ",
         username: "chef_demo",
         slug: "borshch",
-        locale: "uk",
       }),
     ).resolves.toBeUndefined();
   });
