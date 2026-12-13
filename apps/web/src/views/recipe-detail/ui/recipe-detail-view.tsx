@@ -173,7 +173,6 @@ export function RecipeDetailView({
       <div className="grid gap-8 lg:grid-cols-[1.2fr_1fr]">
         <div className="space-y-4">
           <div className="flex flex-wrap items-center gap-2">
-            <Badge variant="secondary">{recipe.locale.toUpperCase()}</Badge>
             <Badge variant="secondary">{tDiff(recipe.difficulty)}</Badge>
             {recipe.visibility === "private" ? (
               <Badge variant="outline">{t("privateBadge")}</Badge>

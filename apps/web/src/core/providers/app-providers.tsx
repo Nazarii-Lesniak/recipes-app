@@ -58,14 +58,10 @@ export function AppProviders({ children }: { children: ReactNode }) {
     <ThemeProvider
       attribute="data-theme"
       defaultTheme="warm-kitchen"
-      enableSystem
-      themes={["warm-kitchen", "dark-espresso", "fresh-matcha"]}
+      themes={["warm-kitchen", "dark-espresso"]}
       value={{
         "warm-kitchen": "warm-kitchen",
         "dark-espresso": "dark-espresso",
-        "fresh-matcha": "fresh-matcha",
-        light: "warm-kitchen",
-        dark: "dark-espresso",
       }}
     >
       <QueryClientProvider client={queryClient}>

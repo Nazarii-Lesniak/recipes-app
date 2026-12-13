@@ -35,10 +35,8 @@
     "language": "Language"
   },
   "themes": {
-    "warm-kitchen": "Warm Kitchen",
-    "dark-espresso": "Dark Espresso",
-    "fresh-matcha": "Fresh Matcha",
-    "system": "System"
+    "warm-kitchen": "Light",
+    "dark-espresso": "Dark"
   },
   "home": {
     "heroBadge": "Editorial home cooking without clutter",
@@ -61,10 +59,6 @@
     "resetFilters": "Reset",
     "categoryLabel": "Category",
     "allCategories": "All categories",
-    "languageLabel": "Recipe language",
-    "allLanguages": "All",
-    "ukrainianOnly": "Ukrainian",
-    "englishOnly": "English",
     "difficultyLabel": "Difficulty",
     "allDifficulties": "Any",
     "maxTimeLabel": "Total time",
@@ -199,7 +193,6 @@
     "prepTimeLabel": "Prep time (min)",
     "cookTimeLabel": "Cook time (min)",
     "difficultyLabel": "Difficulty",
-    "localeLabel": "Recipe language",
     "categoriesLabel": "Categories",
     "tagsLabel": "Tags (comma or Enter)",
     "addTagAriaLabel": "Add tag",
@@ -230,7 +223,6 @@
     "urlPlaceholder": "https://example.com/recipe...",
     "textPlaceholder": "Paste recipe text from post or caption...",
     "imagePrompt": "Choose or drop a recipe screenshot",
-    "keepOriginal": "Keep original language",
     "submit": "Extract recipe",
     "parsing": "Extracting recipe...",
     "successJsonLd": "Extracted instantly via Schema.org (JSON-LD)!",

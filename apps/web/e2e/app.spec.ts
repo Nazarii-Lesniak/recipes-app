@@ -1,17 +1,13 @@
 import { expect, test } from "@playwright/test";
 
 test.describe("Smachno E2E", () => {
-  test("home loads in uk, switches locale to en, and switches all 3 themes", async ({ page }) => {
+  test("home loads in uk, switches locale to en, and switches themes", async ({ page }) => {
     await page.goto("/uk");
     await expect(page.locator("html")).toHaveAttribute("lang", "uk");
 
     await page.getByTestId("theme-switcher").click();
     await page.getByTestId("theme-dark-espresso").click();
     await expect(page.locator("html")).toHaveAttribute("data-theme", "dark-espresso");
-
-    await page.getByTestId("theme-switcher").click();
-    await page.getByTestId("theme-fresh-matcha").click();
-    await expect(page.locator("html")).toHaveAttribute("data-theme", "fresh-matcha");
 
     await page.getByTestId("theme-switcher").click();
     await page.getByTestId("theme-warm-kitchen").click();
@@ -50,12 +46,13 @@ test.describe("Smachno E2E", () => {
     await expect(page).toHaveURL(/q=/);
   });
 
-  test("new recipe editor exposes AI import tab, keep-original checkbox, and persists draft", async ({
+  test("new recipe editor exposes AI import tab without keep-original checkbox and persists draft", async ({
     page,
   }) => {
     await page.goto("/uk/recipes/new");
     await page.getByRole("tab", { name: /AI/i }).click();
-    await expect(page.getByText("Залишити мову оригіналу")).toBeVisible();
+    await expect(page.getByPlaceholder("https://example.com/recipe...")).toBeVisible();
+    await expect(page.getByText("Залишити мову оригіналу")).toHaveCount(0);
 
     await page.getByRole("tab", { name: /Ручний/i }).click();
     const titleInput = page.locator("input").first();

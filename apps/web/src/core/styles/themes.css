@@ -54,31 +54,3 @@ html[data-theme="dark-espresso"] {
   accent-color: var(--primary);
   scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
 }
-
-html[data-theme="fresh-matcha"] {
-  color-scheme: light;
-  --background: #f4f8f2;
-  --foreground: #19261b;
-  --card: #fbfdf9;
-  --card-foreground: #19261b;
-  --popover: #fbfdf9;
-  --popover-foreground: #19261b;
-  --primary: #3b7a4b;
-  --primary-foreground: #f6fbf7;
-  --secondary: #e2eedd;
-  --secondary-foreground: #203c26;
-  --muted: #e9f1e5;
-  --muted-foreground: #546a57;
-  --accent: #b85e35;
-  --accent-foreground: #fff9f5;
-  --destructive: #c4362c;
-  --destructive-foreground: #fff8f7;
-  --border: #d2e1cc;
-  --input: #c3d6bc;
-  --ring: #3b7a4b;
-  --scrollbar-track: #e9f1e5;
-  --scrollbar-thumb: #9ab393;
-
-  accent-color: var(--primary);
-  scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
-}

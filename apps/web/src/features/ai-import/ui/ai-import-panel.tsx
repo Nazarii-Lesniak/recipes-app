@@ -9,7 +9,6 @@ import { useAuthModalStore } from "@/features/auth-modal/model/use-auth-modal-st
 import {
   Button,
   Card,
-  Checkbox,
   Input,
   Label,
   Tabs,
@@ -41,7 +40,6 @@ export function AiImportPanel({
   const [url, setUrl] = useState(initialUrl ?? "");
   const [text, setText] = useState(initialText ?? "");
   const [imageDataUrl, setImageDataUrl] = useState<string>("");
-  const [keepOriginalLanguage, setKeepOriginalLanguage] = useState(false);
   const [loading, setLoading] = useState(false);
 
   const handleImageSelect = (event: ChangeEvent<HTMLInputElement>) => {
@@ -65,7 +63,6 @@ export function AiImportPanel({
         text: mode === "text" ? text.trim() : undefined,
         imageDataUrl: mode === "image" ? imageDataUrl : undefined,
         targetLocale: locale === "en" ? "en" : "uk",
-        keepOriginalLanguage,
       };
 
       const res = await fetch("/api/v1/ai/import", {
@@ -115,7 +112,6 @@ export function AiImportPanel({
         {
           title: result.recipe.title,
           description: result.recipe.description,
-          locale: result.recipe.locale,
           baseServings: result.recipe.baseServings,
           prepTimeMin: result.recipe.prepTimeMin,
           cookTimeMin: result.recipe.cookTimeMin,
@@ -196,19 +192,7 @@ export function AiImportPanel({
         </TabsContent>
       </Tabs>
 
-      <div className="flex flex-wrap items-center justify-between gap-4">
-        <label
-          htmlFor="ai-keep-original"
-          className="flex cursor-pointer items-center gap-2 text-sm"
-        >
-          <Checkbox
-            id="ai-keep-original"
-            checked={keepOriginalLanguage}
-            onCheckedChange={(checked) => setKeepOriginalLanguage(Boolean(checked))}
-          />
-          <span>{t("keepOriginal")}</span>
-        </label>
-
+      <div className="flex flex-wrap items-center justify-end gap-4">
         <Button type="button" onClick={handleImport} disabled={loading}>
           {loading ? (
             <Loader2 className="h-4 w-4 animate-spin" />
