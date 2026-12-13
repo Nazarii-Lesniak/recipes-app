@@ -1,15 +1,18 @@
 import { getTranslations, setRequestLocale } from "next-intl/server";
-import { listCachedPublicRecipes, listCategories } from "@/entities/recipe/server/recipe-service";
+import { listCachedPublicRecipes } from "@/entities/recipe/server/recipe-service";
 import { HomeView } from "@/views/home/ui/home-view";
 
 export const revalidate = 60;
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
-  const t = await getTranslations({ locale, namespace: "common" });
+  const [tCommon, tHome] = await Promise.all([
+    getTranslations({ locale, namespace: "common" }),
+    getTranslations({ locale, namespace: "home" }),
+  ]);
   return {
-    title: t("appName"),
-    description: t("tagline"),
+    title: tCommon("appName"),
+    description: tHome("heroSubtitle"),
   };
 }
 
@@ -17,8 +20,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
   const { locale } = await params;
   setRequestLocale(locale);
 
-  const [categories, latest, popular] = await Promise.all([
-    listCategories(),
+  const [latest, popular] = await Promise.all([
     listCachedPublicRecipes({
       difficulty: "all",
       sort: "latest",
@@ -33,7 +35,5 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
     }),
   ]);
 
-  return (
-    <HomeView categories={categories} latestRecipes={latest.items} popularRecipes={popular.items} />
-  );
+  return <HomeView latestRecipes={latest.items} popularRecipes={popular.items} />;
 }
