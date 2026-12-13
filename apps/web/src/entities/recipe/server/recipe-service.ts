@@ -161,18 +161,37 @@ export async function searchTags(query?: string): Promise<TagDto[]> {
 
   try {
     const db = getDb();
-    const trimmed = query?.trim();
+    const trimmed = query?.replace(/^#/, "").trim();
     const rows = trimmed
       ? await db
           .select()
           .from(tags)
-          .where(ilike(tags.name, `%${trimmed}%`))
+          .where(or(ilike(tags.name, `%${trimmed}%`), ilike(tags.slug, `%${trimmed}%`)))
           .orderBy(asc(tags.name))
           .limit(20)
       : await db.select().from(tags).orderBy(asc(tags.name)).limit(20);
     return rows;
   } catch {
     return [];
+  }
+}
+
+export async function getTagBySlug(slug: string): Promise<TagDto | null> {
+  if (!isDatabaseConfigured()) {
+    return null;
+  }
+
+  const trimmed = slug.trim();
+  if (!trimmed) {
+    return null;
+  }
+
+  try {
+    const db = getDb();
+    const [row] = await db.select().from(tags).where(eq(tags.slug, trimmed)).limit(1);
+    return row ?? null;
+  } catch {
+    return null;
   }
 }
 
