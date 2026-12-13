@@ -6,6 +6,7 @@ import { useTranslations } from "next-intl";
 import { ThemeProvider } from "next-themes";
 import { type ReactNode, useEffect, useState } from "react";
 import { Toaster } from "sonner";
+import { ScrollToTop } from "@/core/providers/scroll-to-top";
 import { AuthModal } from "@/features/auth-modal/ui/auth-modal";
 import { TooltipProvider } from "@/shared/ui";
 
@@ -66,6 +67,7 @@ export function AppProviders({ children }: { children: ReactNode }) {
     >
       <QueryClientProvider client={queryClient}>
         <TooltipProvider delayDuration={200}>
+          <ScrollToTop />
           <OfflineBanner />
           {children}
           <AuthModal />
