@@ -1,4 +1,3 @@
-import { SEED_CATEGORIES } from "@recipes/domain";
 import type { MetadataRoute } from "next";
 import { env } from "@/core/env";
 import { listPublishedSlugsForSitemap } from "@/entities/recipe/server/recipe-service";
@@ -19,23 +18,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${baseUrl}/uk/contact`, lastModified: now, changeFrequency: "monthly", priority: 0.5 },
     { url: `${baseUrl}/en/contact`, lastModified: now, changeFrequency: "monthly", priority: 0.5 },
   ];
-
-  for (const cat of SEED_CATEGORIES) {
-    entries.push(
-      {
-        url: `${baseUrl}/uk/categories/${cat.slug}`,
-        lastModified: now,
-        changeFrequency: "weekly",
-        priority: 0.7,
-      },
-      {
-        url: `${baseUrl}/en/categories/${cat.slug}`,
-        lastModified: now,
-        changeFrequency: "weekly",
-        priority: 0.7,
-      },
-    );
-  }
 
   const recipes = await listPublishedSlugsForSitemap();
   for (const recipe of recipes) {

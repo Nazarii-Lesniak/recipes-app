@@ -179,7 +179,7 @@ export function RecipeDetailView({
             ) : null}
             {recipe.status === "draft" ? <Badge variant="muted">{t("draftBadge")}</Badge> : null}
             {recipe.categories.map((cat) => (
-              <Link key={cat.slug} href={`/categories/${cat.slug}`}>
+              <Link key={cat.slug} href={`/search?category=${encodeURIComponent(cat.slug)}`}>
                 <Badge variant="muted" className="hover:bg-secondary">
                   {locale === "uk" ? cat.nameUk : cat.nameEn}
                 </Badge>
