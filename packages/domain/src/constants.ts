@@ -2,12 +2,7 @@ export const SUPPORTED_LOCALES = ["uk", "en"] as const;
 export type Locale = (typeof SUPPORTED_LOCALES)[number];
 export const DEFAULT_LOCALE: Locale = "uk";
 
-export const SUPPORTED_THEMES = [
-  "warm-kitchen",
-  "dark-espresso",
-  "fresh-matcha",
-  "system",
-] as const;
+export const SUPPORTED_THEMES = ["warm-kitchen", "dark-espresso"] as const;
 export type ThemePreference = (typeof SUPPORTED_THEMES)[number];
 
 export const UNIT_SYSTEMS = ["metric", "imperial"] as const;

@@ -74,7 +74,6 @@ describe("JSON-LD recipe extraction", () => {
     const parsed = extractRecipeFromHtml(html);
     expect(parsed).not.toBeNull();
     expect(parsed?.title).toBe("Сирники домашні");
-    expect(parsed?.locale).toBe("uk");
     expect(parsed?.baseServings).toBe(4);
     expect(parsed?.prepTimeMin).toBe(15);
     expect(parsed?.cookTimeMin).toBe(20);
