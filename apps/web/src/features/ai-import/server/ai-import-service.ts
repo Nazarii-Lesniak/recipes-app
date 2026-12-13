@@ -14,11 +14,13 @@ import { findDuplicateSourceUrl } from "@/entities/recipe/server/recipe-mutation
 import { HttpError } from "@/shared/api/http";
 import { getAiModel } from "./ai-provider";
 
-function buildSystemPrompt(targetLocale: "uk" | "en", keepOriginalLanguage: boolean): string {
+function detectTextLocale(text: string): "uk" | "en" {
+  return /[а-яіїєґА-ЯІЇЄҐ]/.test(text) ? "uk" : "en";
+}
+
+function buildSystemPrompt(targetLocale: "uk" | "en"): string {
   const categoryList = SEED_CATEGORIES.map((c) => c.slug).join(", ");
-  const languageRule = keepOriginalLanguage
-    ? "Preserve the original language of the recipe (choose 'uk' or 'en' closest to the source text)."
-    : `Translate all recipe text (title, description, ingredient names, notes, group names, steps, tags) cleanly into ${targetLocale === "uk" ? "Ukrainian (uk)" : "English (en)"}.`;
+  const languageRule = `Translate all recipe text (title, description, ingredient names, notes, group names, steps, tags) cleanly into ${targetLocale === "uk" ? "Ukrainian (uk)" : "English (en)"}.`;
 
   return [
     "You are a culinary data extractor.",
@@ -89,7 +91,6 @@ export function mapAiExtractionError(error: unknown): HttpError {
 
 async function runLlmExtraction(
   targetLocale: "uk" | "en",
-  keepOriginalLanguage: boolean,
   content: string | { imageDataUrl: string },
 ): Promise<AiParsedRecipe> {
   const model = getAiModel();
@@ -97,7 +98,7 @@ async function runLlmExtraction(
     throw new HttpError("ai_not_configured", 503);
   }
 
-  const system = buildSystemPrompt(targetLocale, keepOriginalLanguage);
+  const system = buildSystemPrompt(targetLocale);
 
   try {
     if (typeof content === "string") {
@@ -108,7 +109,7 @@ async function runLlmExtraction(
         output: Output.object({ schema: aiLlmRecipeSchema }),
         prompt: `Extract recipe from the following content:\n\n${content}`,
       });
-      return normalizeAiLlmRecipe(output, targetLocale);
+      return normalizeAiLlmRecipe(output);
     }
 
     const { mediaType, data } = parseImageDataUrl(content.imageDataUrl);
@@ -128,7 +129,7 @@ async function runLlmExtraction(
       ],
     });
 
-    return normalizeAiLlmRecipe(output, targetLocale);
+    return normalizeAiLlmRecipe(output);
   } catch (error) {
     console.error("AI recipe extraction failed:", error);
     throw mapAiExtractionError(error);
@@ -171,14 +172,12 @@ export async function importRecipeFromSource(
     const jsonLdRecipe = extractRecipeFromHtml(html);
 
     if (jsonLdRecipe) {
-      if (
-        !request.keepOriginalLanguage &&
-        jsonLdRecipe.locale !== request.targetLocale &&
-        getAiModel()
-      ) {
+      const detectedLocale = detectTextLocale(
+        `${jsonLdRecipe.title} ${jsonLdRecipe.description} ${jsonLdRecipe.ingredients.map((i) => i.name).join(" ")}`,
+      );
+      if (detectedLocale !== request.targetLocale && getAiModel()) {
         const translated = await runLlmExtraction(
           request.targetLocale,
-          false,
           JSON.stringify(jsonLdRecipe),
         );
         return {
@@ -200,11 +199,7 @@ export async function importRecipeFromSource(
       throw new HttpError("empty_page_content", 422);
     }
 
-    const parsed = await runLlmExtraction(
-      request.targetLocale,
-      request.keepOriginalLanguage,
-      plainText,
-    );
+    const parsed = await runLlmExtraction(request.targetLocale, plainText);
 
     return {
       recipe: parsed,
@@ -214,17 +209,13 @@ export async function importRecipeFromSource(
   }
 
   if (request.mode === "text" && request.text) {
-    const parsed = await runLlmExtraction(
-      request.targetLocale,
-      request.keepOriginalLanguage,
-      request.text,
-    );
+    const parsed = await runLlmExtraction(request.targetLocale, request.text);
     return { recipe: parsed, source: "llm", duplicateWarning: false };
   }
 
   if (request.mode === "image" && request.imageDataUrl) {
     parseImageDataUrl(request.imageDataUrl);
-    const parsed = await runLlmExtraction(request.targetLocale, request.keepOriginalLanguage, {
+    const parsed = await runLlmExtraction(request.targetLocale, {
       imageDataUrl: request.imageDataUrl,
     });
     return { recipe: parsed, source: "llm", duplicateWarning: false };

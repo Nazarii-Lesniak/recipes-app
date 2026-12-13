@@ -9,7 +9,6 @@ import { Link } from "@/core/i18n/navigation";
 import type { ModerationQueueItem } from "@/features/moderation/server/moderation-service";
 import { resolveClientErrorKey } from "@/shared/lib/error-messages";
 import {
-  Badge,
   Button,
   Card,
   Dialog,
@@ -153,7 +152,6 @@ export function AdminModerationView({
                     >
                       {item.title}
                     </Link>
-                    <Badge variant="muted">{item.locale.toUpperCase()}</Badge>
                   </div>
                   <p className="text-xs text-muted-foreground">@{item.authorUsername}</p>
                 </div>

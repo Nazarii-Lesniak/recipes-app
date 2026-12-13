@@ -31,7 +31,6 @@ export default async function CategoryPage({
     listCategories(),
     listCachedPublicRecipes({
       category: slug,
-      locale: "all",
       difficulty: "all",
       sort: "latest",
       page: 1,

@@ -1,7 +1,6 @@
 import { z } from "zod";
 import {
   INGREDIENT_UNITS,
-  type Locale,
   RECIPE_DIFFICULTIES,
   RECIPE_LIMITS,
   RECIPE_STATUSES,
@@ -90,7 +89,6 @@ export const recipeInputSchema = z.object({
   visibility: z.enum(RECIPE_VISIBILITIES).default("public"),
   status: z.enum(RECIPE_STATUSES).default("active"),
   sourceUrl: optionalUrlSchema,
-  locale: z.enum(SUPPORTED_LOCALES).default("uk"),
   categorySlugs: z.array(z.string().trim().min(1).max(60)).max(5).default([]),
   tags: z.array(z.string().trim().min(1).max(40)).max(15).default([]),
   ingredients: z
@@ -109,7 +107,6 @@ export const searchRecipesQuerySchema = z.object({
   q: z.string().trim().max(120).optional(),
   category: z.string().trim().max(60).optional(),
   tag: z.string().trim().max(60).optional(),
-  locale: z.enum(["all", "uk", "en"]).default("all"),
   difficulty: z.enum(["all", ...RECIPE_DIFFICULTIES]).default("all"),
   maxTime: z.coerce.number().int().positive().max(1440).optional(),
   sort: z.enum(["latest", "popular"]).default("latest"),
@@ -139,7 +136,6 @@ export const aiImportRequestSchema = z
     text: z.string().trim().min(10).max(12_000).optional(),
     imageDataUrl: z.string().min(32).max(8_000_000).optional(),
     targetLocale: z.enum(SUPPORTED_LOCALES).default("uk"),
-    keepOriginalLanguage: z.boolean().default(false),
   })
   .superRefine((data, ctx) => {
     if (data.mode === "url" && !data.url) {
@@ -156,7 +152,6 @@ export const aiImportRequestSchema = z
 export const aiParsedRecipeSchema = z.object({
   title: z.string().min(1).max(RECIPE_LIMITS.titleMax),
   description: z.string().max(RECIPE_LIMITS.descriptionMax).default(""),
-  locale: z.enum(SUPPORTED_LOCALES).default("uk"),
   baseServings: z.number().int().min(1).max(RECIPE_LIMITS.servingsMax).default(4),
   prepTimeMin: z.number().int().min(0).max(1440).default(15),
   cookTimeMin: z.number().int().min(0).max(1440).default(30),
@@ -191,7 +186,6 @@ export const aiParsedRecipeSchema = z.object({
 export const aiLlmRecipeSchema = z.object({
   title: z.string(),
   description: z.string(),
-  locale: z.enum(SUPPORTED_LOCALES),
   baseServings: z.number(),
   prepTimeMin: z.number(),
   cookTimeMin: z.number(),
@@ -244,10 +238,7 @@ function trimNullable(value: string | null | undefined, maxLength: number): stri
 /**
  * Clamps and validates raw unconstrained LLM extraction output against strict domain bounds.
  */
-export function normalizeAiLlmRecipe(
-  raw: AiLlmRecipeOutput,
-  fallbackLocale: Locale,
-): AiParsedRecipe {
+export function normalizeAiLlmRecipe(raw: AiLlmRecipeOutput): AiParsedRecipe {
   const categoryCandidate = raw.categorySlug?.trim() ?? "";
   const categorySlug = VALID_CATEGORY_SLUGS.has(categoryCandidate) ? categoryCandidate : undefined;
 
@@ -306,7 +297,6 @@ export function normalizeAiLlmRecipe(
   return aiParsedRecipeSchema.parse({
     title: raw.title.trim().slice(0, RECIPE_LIMITS.titleMax),
     description: raw.description.trim().slice(0, RECIPE_LIMITS.descriptionMax),
-    locale: SUPPORTED_LOCALES.includes(raw.locale) ? raw.locale : fallbackLocale,
     baseServings: clampInt(raw.baseServings, 1, RECIPE_LIMITS.servingsMax, 4),
     prepTimeMin: clampInt(raw.prepTimeMin, 0, 1440, 15),
     cookTimeMin: clampInt(raw.cookTimeMin, 0, 1440, 30),

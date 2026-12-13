@@ -12,7 +12,6 @@ import {
 } from "drizzle-orm/pg-core";
 import { users } from "./auth";
 import {
-  localeEnum,
   moderationActionEnum,
   moderationStatusEnum,
   recipeDifficultyEnum,
@@ -44,7 +43,6 @@ export const recipes = pgTable(
     moderationStatus: moderationStatusEnum("moderation_status").default("unreviewed").notNull(),
     moderationNote: text("moderation_note"),
     sourceUrl: text("source_url"),
-    locale: localeEnum("locale").default("uk").notNull(),
     deletedAt: timestamp("deleted_at", { withTimezone: true }),
     createdAt: timestamp("created_at", { withTimezone: true }).defaultNow().notNull(),
     updatedAt: timestamp("updated_at", { withTimezone: true })

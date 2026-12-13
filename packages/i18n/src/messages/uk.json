@@ -35,10 +35,8 @@
     "language": "Мова інтерфейсу"
   },
   "themes": {
-    "warm-kitchen": "Тепла кухня",
-    "dark-espresso": "Темний еспресо",
-    "fresh-matcha": "Свіжа матча",
-    "system": "Системна"
+    "warm-kitchen": "Світла",
+    "dark-espresso": "Темна"
   },
   "home": {
     "heroBadge": "Кулінарна колекція без зайвого шуму",
@@ -61,10 +59,6 @@
     "resetFilters": "Скинути",
     "categoryLabel": "Категорія",
     "allCategories": "Усі категорії",
-    "languageLabel": "Мова рецепта",
-    "allLanguages": "Усі",
-    "ukrainianOnly": "Українська",
-    "englishOnly": "English",
     "difficultyLabel": "Складність",
     "allDifficulties": "Будь-яка",
     "maxTimeLabel": "Час приготування",
@@ -199,7 +193,6 @@
     "prepTimeLabel": "Підготовка (хв)",
     "cookTimeLabel": "Готування (хв)",
     "difficultyLabel": "Складність",
-    "localeLabel": "Мова рецепта",
     "categoriesLabel": "Категорії",
     "tagsLabel": "Теги (через кому або Enter)",
     "addTagAriaLabel": "Додати тег",
@@ -230,7 +223,6 @@
     "urlPlaceholder": "https://example.com/recipe...",
     "textPlaceholder": "Вставте текст рецепта з посту або відео...",
     "imagePrompt": "Оберіть або перетягніть скріншот рецепта",
-    "keepOriginal": "Залишити мову оригіналу",
     "submit": "Розпізнати рецепт",
     "parsing": "Аналізуємо рецепт...",
     "successJsonLd": "Рецепт миттєво розпізнано через Schema.org (JSON-LD)!",

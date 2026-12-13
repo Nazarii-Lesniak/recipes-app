@@ -1,23 +1,22 @@
+import { DEFAULT_LOCALE } from "@recipes/domain";
 import { env } from "@/core/env";
 
 export async function sendModerationTelegramNotification({
   title,
   username,
   slug,
-  locale,
 }: {
   title: string;
   username: string;
   slug: string;
-  locale: string;
 }): Promise<void> {
   if (!env.TELEGRAM_BOT_TOKEN || !env.TELEGRAM_CHAT_ID) {
     return;
   }
 
   const baseUrl = env.NEXT_PUBLIC_APP_URL ?? env.BETTER_AUTH_URL ?? "http://localhost:3000";
-  const recipeUrl = `${baseUrl}/${locale}/recipes/${slug}`;
-  const modUrl = `${baseUrl}/${locale}/admin/moderation`;
+  const recipeUrl = `${baseUrl}/${DEFAULT_LOCALE}/recipes/${slug}`;
+  const modUrl = `${baseUrl}/${DEFAULT_LOCALE}/admin/moderation`;
 
   const text = [
     `🍳 Новий публічний рецепт на перевірку`,

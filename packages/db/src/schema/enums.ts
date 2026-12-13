@@ -16,10 +16,5 @@ export const moderationActionEnum = pgEnum("moderation_action", [
   "hard_deleted",
 ]);
 export const localeEnum = pgEnum("app_locale", ["uk", "en"]);
-export const themeEnum = pgEnum("app_theme", [
-  "warm-kitchen",
-  "dark-espresso",
-  "fresh-matcha",
-  "system",
-]);
+export const themeEnum = pgEnum("app_theme", ["warm-kitchen", "dark-espresso"]);
 export const unitSystemEnum = pgEnum("unit_system", ["metric", "imperial"]);

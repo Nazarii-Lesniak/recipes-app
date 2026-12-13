@@ -27,7 +27,6 @@ export function EditRecipeView({
     visibility: recipe.visibility,
     status: recipe.status,
     sourceUrl: recipe.sourceUrl,
-    locale: recipe.locale,
     categorySlugs: recipe.categories.map((c) => c.slug),
     tags: recipe.tags.map((tItem) => tItem.name),
     ingredients: recipe.ingredients.map((ing) => ({

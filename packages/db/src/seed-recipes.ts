@@ -90,7 +90,6 @@ async function main() {
           visibility: "public",
           status: "active",
           moderationStatus: "approved",
-          locale: item.locale,
         })
         .returning({ id: recipes.id });
 

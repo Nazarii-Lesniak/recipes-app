@@ -12,7 +12,6 @@ import {
 } from "@recipes/db/schema";
 import {
   type IngredientUnit,
-  type Locale,
   type ModerationStatus,
   type RecipeDifficulty,
   type RecipeStatus,
@@ -54,7 +53,6 @@ export interface RecipeCardDto {
   status: RecipeStatus;
   moderationStatus: ModerationStatus;
   moderationNote: string | null;
-  locale: Locale;
   authorUsername: string;
   saveCount: number;
   createdAt: string;
@@ -193,7 +191,6 @@ async function hydrateRecipeCards(
     status: RecipeStatus;
     moderationStatus: ModerationStatus;
     moderationNote: string | null;
-    locale: Locale;
     authorUsername: string | null;
     authorName: string;
     saveCount: number;
@@ -254,7 +251,6 @@ async function hydrateRecipeCards(
     status: row.status,
     moderationStatus: row.moderationStatus,
     moderationNote: row.moderationNote,
-    locale: row.locale,
     authorUsername: row.authorUsername ?? row.authorName,
     saveCount: Number(row.saveCount),
     createdAt: row.createdAt.toISOString(),
@@ -281,10 +277,6 @@ export async function listPublicRecipes(query: SearchRecipesQuery): Promise<{
       eq(recipes.status, "active"),
       ne(recipes.moderationStatus, "hidden"),
     ];
-
-    if (query.locale !== "all") {
-      conditions.push(eq(recipes.locale, query.locale));
-    }
 
     if (query.difficulty !== "all") {
       conditions.push(eq(recipes.difficulty, query.difficulty));
@@ -367,7 +359,6 @@ export async function listPublicRecipes(query: SearchRecipesQuery): Promise<{
           status: recipes.status,
           moderationStatus: recipes.moderationStatus,
           moderationNote: recipes.moderationNote,
-          locale: recipes.locale,
           authorUsername: users.username,
           authorName: users.name,
           saveCount: saveCountExpr,
@@ -427,7 +418,6 @@ export const getRecipeBySlug = cache(
           moderationStatus: recipes.moderationStatus,
           moderationNote: recipes.moderationNote,
           sourceUrl: recipes.sourceUrl,
-          locale: recipes.locale,
           deletedAt: recipes.deletedAt,
           createdAt: recipes.createdAt,
           authorUsername: users.username,
@@ -518,7 +508,6 @@ export const getRecipeBySlug = cache(
         moderationStatus: row.moderationStatus,
         moderationNote: row.moderationNote,
         sourceUrl: row.sourceUrl,
-        locale: row.locale,
         authorUsername: row.authorUsername ?? row.authorName,
         saveCount: saveCountRows[0]?.count ?? 0,
         isSaved: savedByViewerRows.length > 0,

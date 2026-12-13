@@ -51,7 +51,7 @@ export const auth = betterAuth({
         defaultValue: "uk",
       },
       preferredTheme: {
-        type: ["warm-kitchen", "dark-espresso", "fresh-matcha", "system"],
+        type: ["warm-kitchen", "dark-espresso"],
         required: false,
         defaultValue: "warm-kitchen",
       },

@@ -1,4 +1,4 @@
-import type { IngredientUnit, Locale, RecipeDifficulty } from "@recipes/domain";
+import type { IngredientUnit, RecipeDifficulty } from "@recipes/domain";
 
 export interface SeedIngredient {
   name: string;
@@ -22,7 +22,6 @@ export interface SeedRecipe {
   prepTimeMin: number;
   cookTimeMin: number;
   difficulty: RecipeDifficulty;
-  locale: Locale;
   categorySlugs: string[];
   tags: Array<{ slug: string; name: string }>;
   ingredients: SeedIngredient[];
@@ -39,7 +38,6 @@ export const SEED_RECIPES: SeedRecipe[] = [
     prepTimeMin: 15,
     cookTimeMin: 15,
     difficulty: "easy",
-    locale: "uk",
     categorySlugs: ["breakfasts"],
     tags: [
       { slug: "ukrainian", name: "Українська кухня" },
@@ -85,7 +83,6 @@ export const SEED_RECIPES: SeedRecipe[] = [
     prepTimeMin: 5,
     cookTimeMin: 12,
     difficulty: "easy",
-    locale: "uk",
     categorySlugs: ["breakfasts"],
     tags: [
       { slug: "healthy", name: "Корисне" },
@@ -127,7 +124,6 @@ export const SEED_RECIPES: SeedRecipe[] = [
     prepTimeMin: 10,
     cookTimeMin: 18,
     difficulty: "easy",
-    locale: "uk",
     categorySlugs: ["breakfasts"],
     tags: [
       { slug: "vegetarian", name: "Вегетаріанське" },
@@ -172,7 +168,6 @@ export const SEED_RECIPES: SeedRecipe[] = [
     prepTimeMin: 15,
     cookTimeMin: 20,
     difficulty: "easy",
-    locale: "uk",
     categorySlugs: ["breakfasts", "mains"],
     tags: [
       { slug: "ukrainian", name: "Українська кухня" },
@@ -213,7 +208,6 @@ export const SEED_RECIPES: SeedRecipe[] = [
     prepTimeMin: 5,
     cookTimeMin: 7,
     difficulty: "easy",
-    locale: "uk",
     categorySlugs: ["breakfasts"],
     tags: [
       { slug: "quick", name: "Швидко" },
@@ -253,7 +247,6 @@ export const SEED_RECIPES: SeedRecipe[] = [
     prepTimeMin: 8,
     cookTimeMin: 6,
     difficulty: "medium",
-    locale: "uk",
     categorySlugs: ["breakfasts"],
     tags: [
       { slug: "healthy", name: "Корисне" },
@@ -294,7 +287,6 @@ export const SEED_RECIPES: SeedRecipe[] = [
     prepTimeMin: 30,
     cookTimeMin: 90,
     difficulty: "medium",
-    locale: "uk",
     categorySlugs: ["soups"],
     tags: [
       { slug: "ukrainian", name: "Українська кухня" },
@@ -346,7 +338,6 @@ export const SEED_RECIPES: SeedRecipe[] = [
     prepTimeMin: 15,
     cookTimeMin: 30,
     difficulty: "easy",
-    locale: "uk",
     categorySlugs: ["soups"],
     tags: [
       { slug: "vegetarian", name: "Вегетаріанське" },
@@ -391,7 +382,6 @@ export const SEED_RECIPES: SeedRecipe[] = [
     prepTimeMin: 10,
     cookTimeMin: 45,
     difficulty: "easy",
-    locale: "uk",
     categorySlugs: ["soups"],
     tags: [
       { slug: "comfort-food", name: "Домашня класика" },
@@ -433,7 +423,6 @@ export const SEED_RECIPES: SeedRecipe[] = [
     prepTimeMin: 20,
     cookTimeMin: 40,
     difficulty: "medium",
-    locale: "uk",
     categorySlugs: ["soups"],
     tags: [
       { slug: "ukrainian", name: "Українська кухня" },
@@ -475,7 +464,6 @@ export const SEED_RECIPES: SeedRecipe[] = [
     prepTimeMin: 10,
     cookTimeMin: 20,
     difficulty: "easy",
-    locale: "uk",
     categorySlugs: ["soups"],
     tags: [
       { slug: "vegetarian", name: "Вегетаріанське" },
@@ -515,7 +503,6 @@ export const SEED_RECIPES: SeedRecipe[] = [
     prepTimeMin: 10,
     cookTimeMin: 25,
     difficulty: "easy",
-    locale: "uk",
     categorySlugs: ["soups"],
     tags: [
       { slug: "vegan", name: "Веганське" },
@@ -559,7 +546,6 @@ export const SEED_RECIPES: SeedRecipe[] = [
     prepTimeMin: 15,
     cookTimeMin: 25,
     difficulty: "easy",
-    locale: "uk",
     categorySlugs: ["mains"],
     tags: [
       { slug: "healthy", name: "Корисне" },
@@ -599,7 +585,6 @@ export const SEED_RECIPES: SeedRecipe[] = [
     prepTimeMin: 10,
     cookTimeMin: 15,
     difficulty: "medium",
-    locale: "uk",
     categorySlugs: ["mains"],
     tags: [
       { slug: "italian", name: "Італійська кухня" },
@@ -639,7 +624,6 @@ export const SEED_RECIPES: SeedRecipe[] = [
     prepTimeMin: 45,
     cookTimeMin: 15,
     difficulty: "hard",
-    locale: "uk",
     categorySlugs: ["mains"],
     tags: [
       { slug: "ukrainian", name: "Українська кухня" },
@@ -682,7 +666,6 @@ export const SEED_RECIPES: SeedRecipe[] = [
     prepTimeMin: 20,
     cookTimeMin: 20,
     difficulty: "easy",
-    locale: "uk",
     categorySlugs: ["mains"],
     tags: [
       { slug: "ukrainian", name: "Українська кухня" },
@@ -723,7 +706,6 @@ export const SEED_RECIPES: SeedRecipe[] = [
     prepTimeMin: 10,
     cookTimeMin: 15,
     difficulty: "easy",
-    locale: "uk",
     categorySlugs: ["mains"],
     tags: [
       { slug: "healthy", name: "Корисне" },
@@ -762,7 +744,6 @@ export const SEED_RECIPES: SeedRecipe[] = [
     prepTimeMin: 15,
     cookTimeMin: 25,
     difficulty: "medium",
-    locale: "uk",
     categorySlugs: ["mains"],
     tags: [
       { slug: "italian", name: "Італійська кухня" },
@@ -806,7 +787,6 @@ export const SEED_RECIPES: SeedRecipe[] = [
     prepTimeMin: 12,
     cookTimeMin: 0,
     difficulty: "easy",
-    locale: "uk",
     categorySlugs: ["salads"],
     tags: [
       { slug: "quick", name: "Швидко" },
@@ -846,7 +826,6 @@ export const SEED_RECIPES: SeedRecipe[] = [
     prepTimeMin: 15,
     cookTimeMin: 12,
     difficulty: "medium",
-    locale: "uk",
     categorySlugs: ["salads"],
     tags: [
       { slug: "high-protein", name: "Високобілкове" },
@@ -889,7 +868,6 @@ export const SEED_RECIPES: SeedRecipe[] = [
     prepTimeMin: 10,
     cookTimeMin: 45,
     difficulty: "easy",
-    locale: "uk",
     categorySlugs: ["salads"],
     tags: [
       { slug: "healthy", name: "Корисне" },
@@ -929,7 +907,6 @@ export const SEED_RECIPES: SeedRecipe[] = [
     prepTimeMin: 20,
     cookTimeMin: 40,
     difficulty: "easy",
-    locale: "uk",
     categorySlugs: ["salads"],
     tags: [
       { slug: "ukrainian", name: "Українська кухня" },
@@ -970,7 +947,6 @@ export const SEED_RECIPES: SeedRecipe[] = [
     prepTimeMin: 8,
     cookTimeMin: 0,
     difficulty: "easy",
-    locale: "uk",
     categorySlugs: ["salads", "appetizers"],
     tags: [
       { slug: "italian", name: "Італійська кухня" },
@@ -1007,7 +983,6 @@ export const SEED_RECIPES: SeedRecipe[] = [
     prepTimeMin: 12,
     cookTimeMin: 10,
     difficulty: "medium",
-    locale: "uk",
     categorySlugs: ["salads"],
     tags: [
       { slug: "festive", name: "Святкове" },
@@ -1049,7 +1024,6 @@ export const SEED_RECIPES: SeedRecipe[] = [
     prepTimeMin: 20,
     cookTimeMin: 40,
     difficulty: "easy",
-    locale: "uk",
     categorySlugs: ["baking", "desserts"],
     tags: [
       { slug: "comfort-food", name: "Домашня класика" },
@@ -1090,7 +1064,6 @@ export const SEED_RECIPES: SeedRecipe[] = [
     prepTimeMin: 30,
     cookTimeMin: 25,
     difficulty: "medium",
-    locale: "uk",
     categorySlugs: ["baking"],
     tags: [
       { slug: "ukrainian", name: "Українська кухня" },
@@ -1134,7 +1107,6 @@ export const SEED_RECIPES: SeedRecipe[] = [
     prepTimeMin: 15,
     cookTimeMin: 50,
     difficulty: "easy",
-    locale: "uk",
     categorySlugs: ["baking", "desserts"],
     tags: [
       { slug: "comfort-food", name: "Домашня класика" },
@@ -1174,7 +1146,6 @@ export const SEED_RECIPES: SeedRecipe[] = [
     prepTimeMin: 15,
     cookTimeMin: 14,
     difficulty: "easy",
-    locale: "uk",
     categorySlugs: ["baking", "desserts"],
     tags: [
       { slug: "quick", name: "Швидко" },
@@ -1212,7 +1183,6 @@ export const SEED_RECIPES: SeedRecipe[] = [
     prepTimeMin: 35,
     cookTimeMin: 18,
     difficulty: "medium",
-    locale: "uk",
     categorySlugs: ["baking", "mains"],
     tags: [
       { slug: "comfort-food", name: "Домашня класика" },
@@ -1253,7 +1223,6 @@ export const SEED_RECIPES: SeedRecipe[] = [
     prepTimeMin: 35,
     cookTimeMin: 25,
     difficulty: "hard",
-    locale: "uk",
     categorySlugs: ["baking", "desserts"],
     tags: [
       { slug: "sweet-breakfast", name: "Солодкий сніданок" },
@@ -1298,7 +1267,6 @@ export const SEED_RECIPES: SeedRecipe[] = [
     prepTimeMin: 25,
     cookTimeMin: 0,
     difficulty: "medium",
-    locale: "uk",
     categorySlugs: ["desserts"],
     tags: [
       { slug: "italian", name: "Італійська кухня" },
@@ -1337,7 +1305,6 @@ export const SEED_RECIPES: SeedRecipe[] = [
     prepTimeMin: 15,
     cookTimeMin: 5,
     difficulty: "easy",
-    locale: "uk",
     categorySlugs: ["desserts"],
     tags: [
       { slug: "italian", name: "Італійська кухня" },
@@ -1379,7 +1346,6 @@ export const SEED_RECIPES: SeedRecipe[] = [
     prepTimeMin: 15,
     cookTimeMin: 25,
     difficulty: "easy",
-    locale: "uk",
     categorySlugs: ["desserts", "baking"],
     tags: [
       { slug: "festive", name: "Святкове" },
@@ -1418,7 +1384,6 @@ export const SEED_RECIPES: SeedRecipe[] = [
     prepTimeMin: 25,
     cookTimeMin: 0,
     difficulty: "easy",
-    locale: "uk",
     categorySlugs: ["desserts"],
     tags: [
       { slug: "no-bake", name: "Без випічки" },
@@ -1457,7 +1422,6 @@ export const SEED_RECIPES: SeedRecipe[] = [
     prepTimeMin: 20,
     cookTimeMin: 25,
     difficulty: "medium",
-    locale: "uk",
     categorySlugs: ["desserts", "breakfasts"],
     tags: [
       { slug: "ukrainian", name: "Українська кухня" },
@@ -1498,7 +1462,6 @@ export const SEED_RECIPES: SeedRecipe[] = [
     prepTimeMin: 10,
     cookTimeMin: 0,
     difficulty: "easy",
-    locale: "uk",
     categorySlugs: ["appetizers"],
     tags: [
       { slug: "vegan", name: "Веганське" },
@@ -1536,7 +1499,6 @@ export const SEED_RECIPES: SeedRecipe[] = [
     prepTimeMin: 10,
     cookTimeMin: 5,
     difficulty: "easy",
-    locale: "uk",
     categorySlugs: ["appetizers"],
     tags: [
       { slug: "italian", name: "Італійська кухня" },
@@ -1575,7 +1537,6 @@ export const SEED_RECIPES: SeedRecipe[] = [
     prepTimeMin: 10,
     cookTimeMin: 0,
     difficulty: "easy",
-    locale: "uk",
     categorySlugs: ["appetizers", "sauces"],
     tags: [
       { slug: "vegan", name: "Веганське" },
@@ -1610,7 +1571,6 @@ export const SEED_RECIPES: SeedRecipe[] = [
     prepTimeMin: 15,
     cookTimeMin: 20,
     difficulty: "easy",
-    locale: "uk",
     categorySlugs: ["appetizers"],
     tags: [
       { slug: "festive", name: "Святкове" },
@@ -1651,7 +1611,6 @@ export const SEED_RECIPES: SeedRecipe[] = [
     prepTimeMin: 15,
     cookTimeMin: 25,
     difficulty: "easy",
-    locale: "uk",
     categorySlugs: ["appetizers"],
     tags: [
       { slug: "ukrainian", name: "Українська кухня" },
@@ -1693,7 +1652,6 @@ export const SEED_RECIPES: SeedRecipe[] = [
     prepTimeMin: 10,
     cookTimeMin: 30,
     difficulty: "easy",
-    locale: "uk",
     categorySlugs: ["drinks"],
     tags: [
       { slug: "ukrainian", name: "Українська кухня" },
@@ -1729,7 +1687,6 @@ export const SEED_RECIPES: SeedRecipe[] = [
     prepTimeMin: 8,
     cookTimeMin: 5,
     difficulty: "easy",
-    locale: "uk",
     categorySlugs: ["drinks"],
     tags: [
       { slug: "healthy", name: "Корисне" },
@@ -1765,7 +1722,6 @@ export const SEED_RECIPES: SeedRecipe[] = [
     prepTimeMin: 10,
     cookTimeMin: 0,
     difficulty: "easy",
-    locale: "uk",
     categorySlugs: ["drinks"],
     tags: [
       { slug: "quick", name: "Швидко" },
@@ -1799,7 +1755,6 @@ export const SEED_RECIPES: SeedRecipe[] = [
     prepTimeMin: 5,
     cookTimeMin: 0,
     difficulty: "easy",
-    locale: "uk",
     categorySlugs: ["drinks", "breakfasts"],
     tags: [
       { slug: "healthy", name: "Корисне" },
@@ -1828,7 +1783,6 @@ export const SEED_RECIPES: SeedRecipe[] = [
     prepTimeMin: 5,
     cookTimeMin: 12,
     difficulty: "easy",
-    locale: "uk",
     categorySlugs: ["drinks"],
     tags: [
       { slug: "festive", name: "Святкове" },
@@ -1865,7 +1819,6 @@ export const SEED_RECIPES: SeedRecipe[] = [
     prepTimeMin: 10,
     cookTimeMin: 0,
     difficulty: "easy",
-    locale: "uk",
     categorySlugs: ["sauces"],
     tags: [
       { slug: "italian", name: "Італійська кухня" },
@@ -1900,7 +1853,6 @@ export const SEED_RECIPES: SeedRecipe[] = [
     prepTimeMin: 5,
     cookTimeMin: 10,
     difficulty: "easy",
-    locale: "uk",
     categorySlugs: ["sauces"],
     tags: [
       { slug: "vegetarian", name: "Вегетаріанське" },
@@ -1938,7 +1890,6 @@ export const SEED_RECIPES: SeedRecipe[] = [
     prepTimeMin: 12,
     cookTimeMin: 0,
     difficulty: "easy",
-    locale: "uk",
     categorySlugs: ["sauces", "appetizers"],
     tags: [
       { slug: "healthy", name: "Корисне" },
@@ -1975,7 +1926,6 @@ export const SEED_RECIPES: SeedRecipe[] = [
     prepTimeMin: 5,
     cookTimeMin: 20,
     difficulty: "easy",
-    locale: "uk",
     categorySlugs: ["sauces"],
     tags: [
       { slug: "italian", name: "Італійська кухня" },
@@ -2010,7 +1960,6 @@ export const SEED_RECIPES: SeedRecipe[] = [
     prepTimeMin: 5,
     cookTimeMin: 0,
     difficulty: "easy",
-    locale: "uk",
     categorySlugs: ["sauces"],
     tags: [
       { slug: "quick", name: "Швидко" },

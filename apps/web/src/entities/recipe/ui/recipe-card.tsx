@@ -67,9 +67,6 @@ export function RecipeCard({
         )}
         <div className="pointer-events-none absolute top-3 left-3 flex flex-wrap gap-1.5">
           <Badge variant="secondary" className="bg-card/90 text-foreground backdrop-blur-xs">
-            {recipe.locale.toUpperCase()}
-          </Badge>
-          <Badge variant="secondary" className="bg-card/90 text-foreground backdrop-blur-xs">
             {tDiff(recipe.difficulty)}
           </Badge>
         </div>

@@ -40,7 +40,6 @@ export function SearchView({ categories }: { categories: CategoryDto[] }) {
   const qParam = searchParams.get("q") ?? "";
   const categoryParam = searchParams.get("category") ?? "all";
   const tagParam = searchParams.get("tag") ?? "";
-  const recipeLocaleParam = searchParams.get("locale") ?? "all";
   const difficultyParam = searchParams.get("difficulty") ?? "all";
   const maxTimeParam = searchParams.get("maxTime") ?? "any";
   const sortParam = searchParams.get("sort") ?? "latest";
@@ -88,7 +87,6 @@ export function SearchView({ categories }: { categories: CategoryDto[] }) {
   if (qParam) apiParams.set("q", qParam);
   if (categoryParam !== "all") apiParams.set("category", categoryParam);
   if (tagParam) apiParams.set("tag", tagParam);
-  if (recipeLocaleParam !== "all") apiParams.set("locale", recipeLocaleParam);
   if (difficultyParam !== "all") apiParams.set("difficulty", difficultyParam);
   if (maxTimeParam !== "any") apiParams.set("maxTime", maxTimeParam);
   apiParams.set("sort", sortParam);
@@ -132,7 +130,7 @@ export function SearchView({ categories }: { categories: CategoryDto[] }) {
           </Button>
         </form>
 
-        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-5">
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
           <div className="space-y-1.5">
             <Label>{t("categoryLabel")}</Label>
             <Select value={categoryParam} onValueChange={(v) => updateParam("category", v)}>
@@ -146,20 +144,6 @@ export function SearchView({ categories }: { categories: CategoryDto[] }) {
                     {locale === "uk" ? cat.nameUk : cat.nameEn}
                   </SelectItem>
                 ))}
-              </SelectContent>
-            </Select>
-          </div>
-
-          <div className="space-y-1.5">
-            <Label>{t("languageLabel")}</Label>
-            <Select value={recipeLocaleParam} onValueChange={(v) => updateParam("locale", v)}>
-              <SelectTrigger>
-                <SelectValue />
-              </SelectTrigger>
-              <SelectContent>
-                <SelectItem value="all">{t("allLanguages")}</SelectItem>
-                <SelectItem value="uk">{t("ukrainianOnly")}</SelectItem>
-                <SelectItem value="en">{t("englishOnly")}</SelectItem>
               </SelectContent>
             </Select>
           </div>

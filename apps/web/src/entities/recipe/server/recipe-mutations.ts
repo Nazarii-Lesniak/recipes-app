@@ -13,7 +13,6 @@ import {
 import {
   createUniqueSlug,
   type IngredientUnit,
-  type Locale,
   type ModerationStatus,
   type RecipeDifficulty,
   type RecipeInput,
@@ -139,7 +138,6 @@ export async function createRecipe(userId: string, input: RecipeInput) {
         status: input.status,
         moderationStatus: "unreviewed",
         sourceUrl: input.sourceUrl ?? null,
-        locale: input.locale,
       })
       .returning();
 
@@ -230,7 +228,6 @@ export async function getRecipeByIdForEdit(
     moderationStatus: row.recipe.moderationStatus as ModerationStatus,
     moderationNote: row.recipe.moderationNote,
     sourceUrl: row.recipe.sourceUrl,
-    locale: row.recipe.locale as Locale,
     authorUsername: row.authorUsername ?? row.authorName,
     saveCount: 0,
     isSaved: false,
@@ -292,7 +289,6 @@ export async function updateRecipe(
         visibility: input.visibility,
         status: input.status,
         sourceUrl: input.sourceUrl ?? null,
-        locale: input.locale,
         moderationStatus:
           input.visibility === "public" && input.status === "active"
             ? "unreviewed"
@@ -439,7 +435,6 @@ export async function forkRecipe(userId: string, sourceRecipeId: string) {
         status: "active",
         moderationStatus: "unreviewed",
         sourceUrl: source.sourceUrl,
-        locale: source.locale,
       })
       .returning();
 
@@ -544,7 +539,6 @@ export async function listMyRecipes(
         status: recipes.status,
         moderationStatus: recipes.moderationStatus,
         moderationNote: recipes.moderationNote,
-        locale: recipes.locale,
         authorUsername: users.username,
         authorName: users.name,
         saveCount: saveCountExpr,
@@ -576,7 +570,6 @@ export async function listMyRecipes(
       status: row.status as RecipeStatus,
       moderationStatus: row.moderationStatus as ModerationStatus,
       moderationNote: row.moderationNote,
-      locale: row.locale as Locale,
       authorUsername: row.authorUsername ?? row.authorName,
       saveCount: Number(row.saveCount),
       createdAt: row.createdAt.toISOString(),
@@ -601,7 +594,6 @@ export async function listMyRecipes(
       status: recipes.status,
       moderationStatus: recipes.moderationStatus,
       moderationNote: recipes.moderationNote,
-      locale: recipes.locale,
       authorUsername: users.username,
       authorName: users.name,
       saveCount: saveCountExpr,
@@ -632,7 +624,6 @@ export async function listMyRecipes(
     status: row.status as RecipeStatus,
     moderationStatus: row.moderationStatus as ModerationStatus,
     moderationNote: row.moderationNote,
-    locale: row.locale as Locale,
     authorUsername: row.authorUsername ?? row.authorName,
     saveCount: Number(row.saveCount),
     createdAt: row.createdAt.toISOString(),

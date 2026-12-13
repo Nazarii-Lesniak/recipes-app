@@ -1,4 +1,4 @@
-import type { IngredientUnit, Locale } from "./constants";
+import type { IngredientUnit } from "./constants";
 import type { AiParsedRecipe } from "./schemas/recipe";
 
 function isPrivateIpv4(host: string): boolean {
@@ -284,10 +284,6 @@ function parseYield(raw: unknown): number {
   return 4;
 }
 
-function detectLocaleFromText(text: string): Locale {
-  return /[а-яіїєґА-ЯІЇЄҐ]/.test(text) ? "uk" : "en";
-}
-
 export function parseRecipeJsonLd(data: unknown): AiParsedRecipe | null {
   const node = findRecipeNode(data);
   if (!node) {
@@ -335,12 +331,9 @@ export function parseRecipeJsonLd(data: unknown): AiParsedRecipe | null {
     }
   }
 
-  const combinedText = `${title} ${description} ${ingredients.map((i) => i.name).join(" ")}`;
-
   return {
     title,
     description,
-    locale: detectLocaleFromText(combinedText),
     baseServings: parseYield(node.recipeYield),
     prepTimeMin,
     cookTimeMin,

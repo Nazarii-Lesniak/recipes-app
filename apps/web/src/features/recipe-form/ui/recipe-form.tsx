@@ -7,7 +7,6 @@ import {
   type RecipeFormValues,
   type RecipeInput,
   recipeInputSchema,
-  SUPPORTED_LOCALES,
 } from "@recipes/domain";
 import { useQuery } from "@tanstack/react-query";
 import { AlertTriangle, HelpCircle, Loader2, Plus, RotateCcw, Trash2 } from "lucide-react";
@@ -78,7 +77,6 @@ export function RecipeForm({
       visibility: values?.visibility ?? "public",
       status: values?.status ?? "active",
       sourceUrl: values?.sourceUrl ?? null,
-      locale: values?.locale ?? (locale === "en" ? "en" : "uk"),
       categorySlugs: values?.categorySlugs ?? [],
       tags: values?.tags ?? [],
       ingredients:
@@ -90,7 +88,7 @@ export function RecipeForm({
           ? values.steps
           : [{ instruction: "", timerSeconds: null, imageUrl: null, imageKey: null }],
     }),
-    [locale],
+    [],
   );
 
   const defaults = useMemo(() => buildDefaults(initialValues), [buildDefaults, initialValues]);
@@ -268,7 +266,7 @@ export function RecipeForm({
           />
         </div>
 
-        <div className="grid grid-cols-2 gap-4 sm:grid-cols-5">
+        <div className="grid grid-cols-2 gap-4 sm:grid-cols-4">
           <div className="space-y-1.5">
             <Label htmlFor={`${idPrefix}-servings`}>{t("servingsLabel")}</Label>
             <Input
@@ -313,27 +311,6 @@ export function RecipeForm({
                     {RECIPE_DIFFICULTIES.map((diff) => (
                       <SelectItem key={diff} value={diff}>
                         {tDiff(diff)}
-                      </SelectItem>
-                    ))}
-                  </SelectContent>
-                </Select>
-              )}
-            />
-          </div>
-          <div className="space-y-1.5">
-            <Label>{t("localeLabel")}</Label>
-            <Controller
-              control={control}
-              name="locale"
-              render={({ field }) => (
-                <Select value={field.value} onValueChange={field.onChange}>
-                  <SelectTrigger>
-                    <SelectValue />
-                  </SelectTrigger>
-                  <SelectContent>
-                    {SUPPORTED_LOCALES.map((loc) => (
-                      <SelectItem key={loc} value={loc}>
-                        {loc.toUpperCase()}
                       </SelectItem>
                     ))}
                   </SelectContent>

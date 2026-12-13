@@ -59,7 +59,6 @@ describe("recipe and moderation schemas", () => {
       difficulty: "medium",
       visibility: "public",
       status: "active",
-      locale: "uk",
       categorySlugs: ["soups"],
       tags: ["традиційне"],
       ingredients: [{ name: "Буряк", amount: 300, unit: "g", isScalable: true }],
@@ -87,7 +86,6 @@ describe("recipe and moderation schemas", () => {
     const rawUnconstrained = {
       title: `  ${"Б".repeat(150)}  `,
       description: `  ${"О".repeat(1100)} `,
-      locale: "uk" as const,
       baseServings: 250,
       prepTimeMin: -5,
       cookTimeMin: 2000,
@@ -128,7 +126,7 @@ describe("recipe and moderation schemas", () => {
       aiLlmRecipeSchema.safeParse({ ...rawUnconstrained, ingredients: [], steps: [] }).success,
     ).toBe(true);
 
-    const normalized = normalizeAiLlmRecipe(rawUnconstrained, "en");
+    const normalized = normalizeAiLlmRecipe(rawUnconstrained);
     expect(normalized.title).toHaveLength(120);
     expect(normalized.description).toHaveLength(1000);
     expect(normalized.baseServings).toBe(100);
@@ -150,6 +148,6 @@ describe("recipe and moderation schemas", () => {
     ]);
     expect(normalized.steps).toEqual([{ instruction: "Перемішати все", timerSeconds: null }]);
 
-    expect(() => normalizeAiLlmRecipe({ ...rawUnconstrained, ingredients: [] }, "uk")).toThrow();
+    expect(() => normalizeAiLlmRecipe({ ...rawUnconstrained, ingredients: [] })).toThrow();
   });
 });
