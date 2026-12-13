@@ -1,6 +1,6 @@
 {
   "common": {
-    "appName": "Clovekeep",
+    "appName": "Smachno",
     "tagline": "Handy culinary recipe book and smart recipe importer",
     "loading": "Loading...",
     "save": "Save",
@@ -144,7 +144,7 @@
     "timerDone": "Timer complete!"
   },
   "auth": {
-    "loginTitle": "Sign in to Clovekeep",
+    "loginTitle": "Sign in to Smachno",
     "loginSubtitle": "Use your @username and password or sign in with Google.",
     "registerTitle": "Create account",
     "registerSubtitle": "Just a unique @username and password — no email required.",
@@ -284,12 +284,12 @@
     "about": "About",
     "contact": "Contact us",
     "github": "GitHub repository",
-    "copyright": "© {year} Clovekeep. Crafted for everyday home cooking."
+    "copyright": "© {year} Smachno. Crafted for everyday home cooking."
   },
   "about": {
-    "title": "About Clovekeep",
+    "title": "About Smachno",
     "subtitle": "A handy recipe book for everyday cooking, smart importing, and effortless personal adaptation.",
-    "missionTitle": "Why we built Clovekeep",
+    "missionTitle": "Why we built Smachno",
     "missionText": "We wanted a calm, clutter-free kitchen companion where favorite dishes live cleanly without pop-ups, ads, or mental math when scaling portions.",
     "featuresTitle": "Core capabilities",
     "featureScaler": "Instant portion scaling with clean rounded numbers and metric/imperial unit switching.",
@@ -297,7 +297,7 @@
     "featureCooking": "Focused Cooking Mode with screen wake lock and built-in step timers.",
     "featureCollections": "Personal collections, saved bookmarks, drafts, and private forks to adapt recipes to your taste.",
     "openSourceTitle": "Open Source",
-    "openSourceText": "Clovekeep is developed openly on GitHub. Browse the source code, suggest features, or report issues anytime.",
+    "openSourceText": "Smachno is developed openly on GitHub. Browse the source code, suggest features, or report issues anytime.",
     "openSourceCta": "View on GitHub",
     "exploreCta": "Browse recipes",
     "contactCta": "Contact us"
@@ -306,7 +306,7 @@
     "title": "Contact us",
     "subtitle": "Have a question, feature idea, or spotted something off? Reach out directly.",
     "emailCardTitle": "Email",
-    "emailCardDescription": "The fastest way to reach out about Clovekeep feedback, support, or collaboration.",
+    "emailCardDescription": "The fastest way to reach out about Smachno feedback, support, or collaboration.",
     "copyEmail": "Copy email",
     "emailCopied": "Email copied",
     "sendEmail": "Send email",

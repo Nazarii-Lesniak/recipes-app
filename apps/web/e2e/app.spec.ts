@@ -1,6 +1,6 @@
 import { expect, test } from "@playwright/test";
 
-test.describe("Recipes App E2E", () => {
+test.describe("Smachno E2E", () => {
   test("home loads in uk, switches locale to en, and switches all 3 themes", async ({ page }) => {
     await page.goto("/uk");
     await expect(page.locator("html")).toHaveAttribute("lang", "uk");

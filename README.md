@@ -1,4 +1,4 @@
-# Recipes App (Смаколик)
+# Smachno
 
 Full-stack recipe platform built with **Next.js 16 (App Router, FSD)**, **Turborepo + pnpm workspaces**, **PostgreSQL 17 + Drizzle ORM (`pg_trgm`)**, **Better Auth** (`@username` + Google OAuth), **Tailwind CSS v4 + Radix UI**, **UploadThing**, and **Vercel AI SDK**.
 

@@ -2,8 +2,8 @@ import type { MetadataRoute } from "next";
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: "Clovekeep — Кулінарна книга",
-    short_name: "Clovekeep",
+    name: "Smachno — Кулінарна книга",
+    short_name: "Smachno",
     description: "Зручна кулінарна книга з калькулятором порцій та розумним AI-імпортом",
     start_url: "/uk",
     display: "standalone",
