@@ -1,7 +1,6 @@
 {
   "common": {
     "appName": "Smachno",
-    "tagline": "Handy culinary recipe book and smart recipe importer",
     "loading": "Loading...",
     "save": "Save",
     "cancel": "Cancel",
@@ -244,7 +243,7 @@
     "displayNameLabel": "Display name",
     "localeLabel": "Interface language",
     "themeLabel": "Theme",
-    "unitsLabel": "Default unit system",
+    "unitsLabel": "Unit system",
     "metric": "Metric (g, kg, ml, l)",
     "imperial": "Imperial (oz, lb, fl oz)",
     "saveSuccess": "Profile updated",
@@ -269,17 +268,17 @@
   },
   "footer": {
     "exploreTitle": "Explore",
-    "accountTitle": "Account",
     "projectTitle": "Project",
     "home": "Home",
     "about": "About",
     "contact": "Contact us",
     "github": "GitHub repository",
-    "copyright": "© {year} Smachno. Crafted for everyday home cooking."
+    "copyright": "© {year} Smachno"
   },
   "about": {
     "title": "About Smachno",
     "subtitle": "A handy recipe book for everyday cooking, smart importing, and effortless personal adaptation.",
+    "intro": "— is a handy recipe book for everyday cooking, smart importing, and effortless personal adaptation.",
     "missionTitle": "Why we built Smachno",
     "missionText": "We wanted a calm, clutter-free kitchen companion where favorite dishes live cleanly without pop-ups, ads, or mental math when scaling portions.",
     "featuresTitle": "Core capabilities",

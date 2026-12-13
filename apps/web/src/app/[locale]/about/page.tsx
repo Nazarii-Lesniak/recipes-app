@@ -17,7 +17,10 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
 export default async function AboutPage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
   setRequestLocale(locale);
-  const t = await getTranslations({ locale, namespace: "about" });
+  const [t, tCommon] = await Promise.all([
+    getTranslations({ locale, namespace: "about" }),
+    getTranslations({ locale, namespace: "common" }),
+  ]);
 
   const features = [
     { icon: Calculator, text: t("featureScaler") },
@@ -28,13 +31,13 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
 
   return (
     <main className="mx-auto w-full max-w-4xl space-y-10 px-4 py-10">
-      <section className="space-y-3">
-        <h1 className="font-editorial text-3xl font-bold tracking-tight sm:text-4xl">
-          {t("title")}
+      <section>
+        <h1 className="text-base leading-relaxed text-muted-foreground sm:text-lg">
+          <span className="font-editorial text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
+            {tCommon("appName")}
+          </span>{" "}
+          {t("intro")}
         </h1>
-        <p className="text-base leading-relaxed text-muted-foreground sm:text-lg">
-          {t("subtitle")}
-        </p>
       </section>
 
       <Card>
