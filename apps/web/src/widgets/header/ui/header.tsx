@@ -6,11 +6,9 @@ import {
   BookMarked,
   Check,
   ChefHat,
-  Globe,
   LogOut,
   Palette,
   Plus,
-  Search,
   ShieldAlert,
   User,
   UtensilsCrossed,
@@ -72,54 +70,21 @@ export function Header({ initialModerationCount = 0 }: { initialModerationCount?
   return (
     <header className="sticky top-0 z-40 border-b border-border bg-background/95 backdrop-blur-sm">
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-3 px-4">
-        <div className="flex items-center gap-6">
-          <Link
-            href="/"
-            onClick={(event) => {
-              if (pathname === "/") {
-                event.preventDefault();
-                window.scrollTo({ top: 0, behavior: "smooth" });
-              }
-            }}
-            className="group flex items-center gap-2 font-editorial text-xl font-bold text-foreground transition-colors duration-200 hover:text-primary active:scale-[0.98]"
-          >
-            <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-primary text-primary-foreground transition-transform duration-200 group-hover:scale-105 group-hover:shadow-sm">
-              <UtensilsCrossed className="h-5 w-5" />
-            </span>
-            <span>{tCommon("appName")}</span>
-          </Link>
-
-          <nav className="hidden items-center gap-1 md:flex">
-            <Button variant="ghost" size="sm" asChild>
-              <Link href="/search" className="gap-1.5">
-                <Search className="h-4 w-4" />
-                {tNav("search")}
-              </Link>
-            </Button>
-            <Button variant="ghost" size="sm" asChild>
-              <Link href="/my-recipes" className="gap-1.5">
-                <BookMarked className="h-4 w-4" />
-                {tNav("myRecipes")}
-              </Link>
-            </Button>
-            {isModerator ? (
-              <Button variant="ghost" size="sm" asChild>
-                <Link href="/admin/moderation" className="gap-1.5">
-                  <ShieldAlert className="h-4 w-4 text-primary" />
-                  {tNav("moderation")}
-                  {(modCountData?.count ?? 0) > 0 ? (
-                    <Badge
-                      variant="default"
-                      className="ml-0.5 px-1.5 py-0 text-[10px] tabular-nums"
-                    >
-                      {modCountData?.count}
-                    </Badge>
-                  ) : null}
-                </Link>
-              </Button>
-            ) : null}
-          </nav>
-        </div>
+        <Link
+          href="/"
+          onClick={(event) => {
+            if (pathname === "/") {
+              event.preventDefault();
+              window.scrollTo({ top: 0, behavior: "smooth" });
+            }
+          }}
+          className="group flex items-center gap-2 font-editorial text-xl font-bold text-foreground transition-colors duration-200 hover:text-primary active:scale-[0.98]"
+        >
+          <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-primary text-primary-foreground transition-transform duration-200 group-hover:scale-105 group-hover:shadow-sm">
+            <UtensilsCrossed className="h-5 w-5" />
+          </span>
+          <span>{tCommon("appName")}</span>
+        </Link>
 
         <div className="flex items-center gap-2">
           <DropdownMenu>
@@ -151,12 +116,11 @@ export function Header({ initialModerationCount = 0 }: { initialModerationCount?
             <DropdownMenuTrigger asChild>
               <Button
                 variant="outline"
-                size="sm"
+                size="icon"
                 aria-label={tNav("language")}
                 data-testid="locale-switcher"
               >
-                <Globe className="h-4 w-4" />
-                <span className="uppercase">{locale}</span>
+                <span className="text-xs font-semibold uppercase">{locale}</span>
               </Button>
             </DropdownMenuTrigger>
             <DropdownMenuContent align="end">
@@ -181,15 +145,15 @@ export function Header({ initialModerationCount = 0 }: { initialModerationCount?
               </DropdownMenuTrigger>
               <DropdownMenuContent align="end">
                 <DropdownMenuItem asChild>
-                  <Link href="/my-recipes" className="w-full">
-                    <BookMarked className="h-4 w-4" />
-                    <span>{tNav("myRecipes")}</span>
-                  </Link>
-                </DropdownMenuItem>
-                <DropdownMenuItem asChild>
                   <Link href="/recipes/new" className="w-full">
                     <Plus className="h-4 w-4" />
                     <span>{tNav("addRecipe")}</span>
+                  </Link>
+                </DropdownMenuItem>
+                <DropdownMenuItem asChild>
+                  <Link href="/my-recipes" className="w-full">
+                    <BookMarked className="h-4 w-4" />
+                    <span>{tNav("myRecipes")}</span>
                   </Link>
                 </DropdownMenuItem>
                 <DropdownMenuItem asChild>
@@ -200,9 +164,19 @@ export function Header({ initialModerationCount = 0 }: { initialModerationCount?
                 </DropdownMenuItem>
                 {isModerator ? (
                   <DropdownMenuItem asChild>
-                    <Link href="/admin/moderation" className="w-full">
-                      <ShieldAlert className="h-4 w-4" />
-                      <span>{tNav("moderation")}</span>
+                    <Link href="/admin/moderation" className="w-full justify-between">
+                      <span className="flex items-center gap-2">
+                        <ShieldAlert className="h-4 w-4 text-primary" />
+                        <span>{tNav("moderation")}</span>
+                      </span>
+                      {(modCountData?.count ?? 0) > 0 ? (
+                        <Badge
+                          variant="default"
+                          className="ml-1 px-1.5 py-0 text-[10px] tabular-nums"
+                        >
+                          {modCountData?.count}
+                        </Badge>
+                      ) : null}
                     </Link>
                   </DropdownMenuItem>
                 ) : null}
