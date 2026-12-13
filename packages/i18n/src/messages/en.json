@@ -1,7 +1,6 @@
 {
   "common": {
     "appName": "Smachno",
-    "tagline": "Handy culinary recipe book and smart recipe importer",
     "loading": "Loading...",
     "save": "Save",
     "cancel": "Cancel",
@@ -39,14 +38,13 @@
     "dark-espresso": "Dark"
   },
   "home": {
-    "heroBadge": "Editorial home cooking without clutter",
-    "heroTitle": "Cook with joy, scale servings in a heartbeat",
-    "heroSubtitle": "Save your favorite dishes, fork and adapt community recipes, or import from any site or screenshot in seconds.",
-    "heroSearchCta": "Search",
-    "heroCreateCta": "Add recipe",
-    "categoriesTitle": "Browse categories",
-    "latestTitle": "Latest recipes",
-    "popularTitle": "Popular with cooks",
+    "heroTitle": "Manage your recipes effortlessly",
+    "heroSubtitle": "Save your favorite dishes, adapt any recipe to your taste, scale portions in seconds, and import recipes effortlessly when you don't feel like typing them out",
+    "heroFindCta": "Find a recipe",
+    "heroCreateCta": "Create recipe",
+    "heroImportCta": "Smart import",
+    "latestTitle": "New recipes",
+    "popularTitle": "Most popular",
     "viewAll": "View all",
     "emptyCatalogTitle": "The catalog is waiting for its first recipes",
     "emptyCatalogDescription": "Be the first author — add a family recipe manually or import one from a link.",
@@ -245,7 +243,7 @@
     "displayNameLabel": "Display name",
     "localeLabel": "Interface language",
     "themeLabel": "Theme",
-    "unitsLabel": "Default unit system",
+    "unitsLabel": "Unit system",
     "metric": "Metric (g, kg, ml, l)",
     "imperial": "Imperial (oz, lb, fl oz)",
     "saveSuccess": "Profile updated",
@@ -270,17 +268,17 @@
   },
   "footer": {
     "exploreTitle": "Explore",
-    "accountTitle": "Account",
     "projectTitle": "Project",
     "home": "Home",
     "about": "About",
     "contact": "Contact us",
     "github": "GitHub repository",
-    "copyright": "© {year} Smachno. Crafted for everyday home cooking."
+    "copyright": "© {year} Smachno"
   },
   "about": {
     "title": "About Smachno",
     "subtitle": "A handy recipe book for everyday cooking, smart importing, and effortless personal adaptation.",
+    "intro": "— is a handy recipe book for everyday cooking, smart importing, and effortless personal adaptation.",
     "missionTitle": "Why we built Smachno",
     "missionText": "We wanted a calm, clutter-free kitchen companion where favorite dishes live cleanly without pop-ups, ads, or mental math when scaling portions.",
     "featuresTitle": "Core capabilities",

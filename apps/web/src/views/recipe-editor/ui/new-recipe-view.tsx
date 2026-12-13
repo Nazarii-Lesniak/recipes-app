@@ -2,7 +2,7 @@
 
 import type { RecipeInput } from "@recipes/domain";
 import { useTranslations } from "next-intl";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import type { CategoryDto } from "@/entities/recipe/server/recipe-service";
 import { AiImportPanel } from "@/features/ai-import/ui/ai-import-panel";
 import { RecipeForm } from "@/features/recipe-form/ui/recipe-form";
@@ -12,14 +12,24 @@ export function NewRecipeView({
   categories,
   initialSharedUrl,
   initialSharedText,
+  initialTab,
 }: {
   categories: CategoryDto[];
   initialSharedUrl?: string;
   initialSharedText?: string;
+  initialTab?: "manual" | "ai";
 }) {
   const t = useTranslations("editor");
   const hasShareTarget = Boolean(initialSharedUrl || initialSharedText);
-  const [activeTab, setActiveTab] = useState<string>(hasShareTarget ? "ai" : "manual");
+  const [activeTab, setActiveTab] = useState<string>(
+    hasShareTarget || initialTab === "ai" ? "ai" : "manual",
+  );
+
+  useEffect(() => {
+    if (initialTab === "ai") {
+      setActiveTab("ai");
+    }
+  }, [initialTab]);
   const [importedValues, setImportedValues] = useState<Partial<RecipeInput> | undefined>(undefined);
   const [duplicateWarning, setDuplicateWarning] = useState(false);
 

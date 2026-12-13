@@ -6,7 +6,7 @@ export const dynamic = "force-dynamic";
 export default async function NewRecipePage({
   searchParams,
 }: {
-  searchParams: Promise<{ url?: string; text?: string; title?: string }>;
+  searchParams: Promise<{ url?: string; text?: string; title?: string; tab?: string }>;
 }) {
   const [categories, query] = await Promise.all([listCategories(), searchParams]);
   const sharedText = [query.title, query.text].filter(Boolean).join("\n");
@@ -16,6 +16,7 @@ export default async function NewRecipePage({
       categories={categories}
       initialSharedUrl={query.url}
       initialSharedText={sharedText || undefined}
+      initialTab={query.tab === "ai" ? "ai" : undefined}
     />
   );
 }
