@@ -29,8 +29,8 @@ export const viewport: Viewport = {
 
 export const metadata: Metadata = {
   title: {
-    default: "Clovekeep — Зручна кулінарна книга",
-    template: "%s | Clovekeep",
+    default: "Smachno — Зручна кулінарна книга",
+    template: "%s | Smachno",
   },
   description:
     "Зручна кулінарна книга з калькулятором порцій, розумним AI-імпортом та адаптацією рецептів.",
