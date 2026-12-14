@@ -20,7 +20,20 @@ import {
   type SearchRecipesQuery,
   type UserRole,
 } from "@recipes/domain";
-import { and, asc, desc, eq, ilike, inArray, isNull, lte, ne, or, sql } from "drizzle-orm";
+import {
+  and,
+  asc,
+  desc,
+  eq,
+  ilike,
+  inArray,
+  isNotNull,
+  isNull,
+  lte,
+  ne,
+  or,
+  sql,
+} from "drizzle-orm";
 import { unstable_cache } from "next/cache";
 import { cache } from "react";
 
@@ -54,6 +67,8 @@ export interface RecipeCardDto {
   moderationStatus: ModerationStatus;
   moderationNote: string | null;
   authorUsername: string;
+  /** Real username of the author (null when not set) — used for author page links. */
+  authorProfileUsername: string | null;
   saveCount: number;
   createdAt: string;
   categories: CategoryDto[];
@@ -271,6 +286,7 @@ async function hydrateRecipeCards(
     moderationStatus: row.moderationStatus,
     moderationNote: row.moderationNote,
     authorUsername: row.authorUsername ?? row.authorName,
+    authorProfileUsername: row.authorUsername,
     saveCount: Number(row.saveCount),
     createdAt: row.createdAt.toISOString(),
     categories: catsByRecipe.get(row.id) ?? [],
@@ -528,6 +544,7 @@ export const getRecipeBySlug = cache(
         moderationNote: row.moderationNote,
         sourceUrl: row.sourceUrl,
         authorUsername: row.authorUsername ?? row.authorName,
+        authorProfileUsername: row.authorUsername,
         saveCount: saveCountRows[0]?.count ?? 0,
         isSaved: savedByViewerRows.length > 0,
         createdAt: row.createdAt.toISOString(),
@@ -558,6 +575,113 @@ export const getRecipeBySlug = cache(
     }
   },
 );
+
+export interface AuthorProfileDto {
+  username: string;
+  displayName: string | null;
+}
+
+const AUTHOR_RECIPES_LIMIT = 200;
+
+const publicCatalogConditions = () => [
+  isNull(recipes.deletedAt),
+  eq(recipes.visibility, "public"),
+  eq(recipes.status, "active"),
+  ne(recipes.moderationStatus, "hidden"),
+];
+
+export const getAuthorProfileWithRecipes = cache(
+  async (
+    username: string,
+  ): Promise<{ author: AuthorProfileDto; recipes: RecipeCardDto[]; total: number } | null> => {
+    if (!isDatabaseConfigured()) {
+      return null;
+    }
+
+    const trimmed = username.trim();
+    if (!trimmed) {
+      return null;
+    }
+
+    try {
+      const db = getDb();
+      const [user] = await db
+        .select({
+          id: users.id,
+          username: users.username,
+          displayName: users.displayName,
+        })
+        .from(users)
+        .where(eq(users.username, trimmed))
+        .limit(1);
+
+      if (!user?.username) {
+        return null;
+      }
+
+      const saveCountExpr = sql<number>`coalesce((select count(*)::int from saved_recipes sr where sr.recipe_id = ${recipes.id}), 0)`;
+
+      const whereClause = and(eq(recipes.authorId, user.id), ...publicCatalogConditions());
+
+      const [countResult, rows] = await Promise.all([
+        db.select({ count: sql<number>`count(*)::int` }).from(recipes).where(whereClause),
+        db
+          .select({
+            id: recipes.id,
+            slug: recipes.slug,
+            title: recipes.title,
+            description: recipes.description,
+            coverImageUrl: recipes.coverImageUrl,
+            baseServings: recipes.baseServings,
+            prepTimeMin: recipes.prepTimeMin,
+            cookTimeMin: recipes.cookTimeMin,
+            difficulty: recipes.difficulty,
+            visibility: recipes.visibility,
+            status: recipes.status,
+            moderationStatus: recipes.moderationStatus,
+            moderationNote: recipes.moderationNote,
+            authorUsername: users.username,
+            authorName: users.name,
+            saveCount: saveCountExpr,
+            createdAt: recipes.createdAt,
+          })
+          .from(recipes)
+          .innerJoin(users, eq(recipes.authorId, users.id))
+          .where(whereClause)
+          .orderBy(desc(recipes.createdAt))
+          .limit(AUTHOR_RECIPES_LIMIT),
+      ]);
+
+      const items = await hydrateRecipeCards(rows);
+      return {
+        author: { username: user.username, displayName: user.displayName?.trim() || null },
+        recipes: items,
+        total: countResult[0]?.count ?? items.length,
+      };
+    } catch {
+      return null;
+    }
+  },
+);
+
+export async function listAuthorUsernamesForSitemap(): Promise<string[]> {
+  if (!isDatabaseConfigured()) {
+    return [];
+  }
+
+  try {
+    const db = getDb();
+    const rows = await db
+      .selectDistinct({ username: users.username })
+      .from(recipes)
+      .innerJoin(users, eq(recipes.authorId, users.id))
+      .where(and(isNotNull(users.username), ...publicCatalogConditions()))
+      .limit(500);
+    return rows.flatMap((r) => (r.username ? [r.username] : []));
+  } catch {
+    return [];
+  }
+}
 
 export async function listPublishedSlugsForSitemap(): Promise<
   Array<{ slug: string; updatedAt: Date }>

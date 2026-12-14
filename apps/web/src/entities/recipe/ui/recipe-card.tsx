@@ -138,9 +138,18 @@ export function RecipeCard({
           ) : null}
 
           <div className="flex items-center justify-between border-t border-border pt-2.5 text-xs text-muted-foreground">
-            <span className="inline-flex items-center gap-1 font-medium text-foreground">
-              <ChefHat className="h-3.5 w-3.5 text-primary" />@{recipe.authorUsername}
-            </span>
+            {recipe.authorProfileUsername ? (
+              <Link
+                href={`/authors/${encodeURIComponent(recipe.authorProfileUsername)}`}
+                className="relative z-10 inline-flex items-center gap-1 font-medium text-foreground transition-colors hover:text-primary hover:underline"
+              >
+                <ChefHat className="h-3.5 w-3.5 text-primary" />@{recipe.authorProfileUsername}
+              </Link>
+            ) : (
+              <span className="inline-flex items-center gap-1 font-medium text-foreground">
+                <ChefHat className="h-3.5 w-3.5 text-primary" />@{recipe.authorUsername}
+              </span>
+            )}
             <div className="flex items-center gap-3 tabular-nums">
               <span className="inline-flex items-center gap-1">
                 <Clock className="h-3.5 w-3.5" />

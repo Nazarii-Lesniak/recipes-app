@@ -1,6 +1,9 @@
 import type { MetadataRoute } from "next";
 import { env } from "@/core/env";
-import { listPublishedSlugsForSitemap } from "@/entities/recipe/server/recipe-service";
+import {
+  listAuthorUsernamesForSitemap,
+  listPublishedSlugsForSitemap,
+} from "@/entities/recipe/server/recipe-service";
 
 export const dynamic = "force-dynamic";
 
@@ -19,7 +22,10 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${baseUrl}/en/contact`, lastModified: now, changeFrequency: "monthly", priority: 0.5 },
   ];
 
-  const recipes = await listPublishedSlugsForSitemap();
+  const [recipes, authorUsernames] = await Promise.all([
+    listPublishedSlugsForSitemap(),
+    listAuthorUsernamesForSitemap(),
+  ]);
   for (const recipe of recipes) {
     entries.push(
       {
@@ -34,6 +40,14 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
         changeFrequency: "weekly",
         priority: 0.8,
       },
+    );
+  }
+
+  for (const username of authorUsernames) {
+    const path = `/authors/${encodeURIComponent(username)}`;
+    entries.push(
+      { url: `${baseUrl}/uk${path}`, lastModified: now, changeFrequency: "weekly", priority: 0.6 },
+      { url: `${baseUrl}/en${path}`, lastModified: now, changeFrequency: "weekly", priority: 0.6 },
     );
   }
 
