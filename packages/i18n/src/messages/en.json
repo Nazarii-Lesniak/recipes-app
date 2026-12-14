@@ -180,6 +180,13 @@
     "undo": "Undo",
     "restoredToast": "Recipe restored"
   },
+  "author": {
+    "title": "Recipes by author",
+    "recipesCount": "{count, plural, one {# recipe} other {# recipes}}",
+    "emptyTitle": "No recipes yet",
+    "emptyDescription": "This author has not published any public recipes yet.",
+    "browseCta": "Browse all recipes"
+  },
   "editor": {
     "newTitle": "New Recipe",
     "editTitle": "Edit Recipe",

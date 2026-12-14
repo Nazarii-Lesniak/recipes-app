@@ -194,7 +194,17 @@ export function RecipeDetailView({
           <div className="flex flex-wrap items-center gap-3 text-sm text-muted-foreground">
             <span className="inline-flex items-center gap-1.5 font-medium text-foreground">
               <ChefHat className="h-4 w-4 text-primary" />
-              {t("byAuthor")}: @{recipe.authorUsername}
+              {t("byAuthor")}:{" "}
+              {recipe.authorProfileUsername ? (
+                <Link
+                  href={`/authors/${encodeURIComponent(recipe.authorProfileUsername)}`}
+                  className="transition-colors hover:text-primary hover:underline"
+                >
+                  @{recipe.authorProfileUsername}
+                </Link>
+              ) : (
+                <>@{recipe.authorUsername}</>
+              )}
             </span>
             {recipe.forkedFrom ? (
               <Link

@@ -180,6 +180,13 @@
     "undo": "Скасувати",
     "restoredToast": "Рецепт відновлено"
   },
+  "author": {
+    "title": "Рецепти автора",
+    "recipesCount": "{count, plural, one {# рецепт} few {# рецепти} many {# рецептів} other {# рецепта}}",
+    "emptyTitle": "Поки що немає рецептів",
+    "emptyDescription": "Цей автор ще не опублікував жодного публічного рецепта.",
+    "browseCta": "Переглянути всі рецепти"
+  },
   "editor": {
     "newTitle": "Новий рецепт",
     "editTitle": "Редагувати рецепт",
