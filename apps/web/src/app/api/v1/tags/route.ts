@@ -1,9 +1,14 @@
-import { searchTags } from "@/entities/recipe/server/recipe-service";
+import { getTagBySlug, searchTags } from "@/entities/recipe/server/recipe-service";
 import { handleRouteError, ok } from "@/shared/api/http";
 
 export async function GET(request: Request) {
   try {
     const url = new URL(request.url);
+    const slug = url.searchParams.get("slug")?.trim();
+    if (slug) {
+      const tag = await getTagBySlug(slug);
+      return ok({ items: tag ? [tag] : [] });
+    }
     const q = url.searchParams.get("q") ?? undefined;
     const items = await searchTags(q);
     return ok({ items });
