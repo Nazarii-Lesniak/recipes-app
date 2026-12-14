@@ -4,6 +4,7 @@ export * from "./card";
 export * from "./checkbox";
 export * from "./dialog";
 export * from "./dropdown-menu";
+export * from "./image-dropzone";
 export * from "./input";
 export * from "./label";
 export * from "./popover";

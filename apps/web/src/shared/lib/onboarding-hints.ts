@@ -1,6 +1,6 @@
 const ONBOARDING_STORAGE_KEY = "recipes_app_dismissed_hints_v1";
 
-export type OnboardingHintId = "portion-scaler" | "fork-recipe" | "ai-import";
+export type OnboardingHintId = "portion-scaler" | "fork-recipe";
 
 export function isHintDismissed(id: OnboardingHintId): boolean {
   if (typeof window === "undefined") {
