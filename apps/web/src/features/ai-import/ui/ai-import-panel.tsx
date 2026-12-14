@@ -1,14 +1,16 @@
 "use client";
 
 import type { AiParsedRecipe, RecipeInput } from "@recipes/domain";
-import { FileText, Image as ImageIcon, Link2, Loader2, Sparkles } from "lucide-react";
+import { FileText, Image as ImageIcon, Info, Link2, Loader2, Sparkles } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
-import { type ChangeEvent, useState } from "react";
+import { useState } from "react";
 import { toast } from "sonner";
 import { useAuthModalStore } from "@/features/auth-modal/model/use-auth-modal-store";
+import { validateImageFile } from "@/shared/lib/compress-image";
 import {
   Button,
   Card,
+  ImageDropzone,
   Input,
   Label,
   Tabs,
@@ -17,7 +19,6 @@ import {
   TabsTrigger,
   Textarea,
 } from "@/shared/ui";
-import { OnboardingHint } from "@/shared/ui/onboarding-hint";
 
 export function AiImportPanel({
   initialUrl,
@@ -29,6 +30,7 @@ export function AiImportPanel({
   onParsed: (data: Partial<RecipeInput>, duplicateWarning: boolean) => void;
 }) {
   const t = useTranslations("aiImport");
+  const tCommon = useTranslations("common");
   const tAuth = useTranslations("auth");
   const tErrors = useTranslations("errors");
   const locale = useLocale();
@@ -42,9 +44,11 @@ export function AiImportPanel({
   const [imageDataUrl, setImageDataUrl] = useState<string>("");
   const [loading, setLoading] = useState(false);
 
-  const handleImageSelect = (event: ChangeEvent<HTMLInputElement>) => {
-    const file = event.target.files?.[0];
-    if (!file) return;
+  const handleImageFile = (file: File) => {
+    const validation = validateImageFile(file);
+    if (!validation.ok) {
+      throw new Error(validation.reason);
+    }
     const reader = new FileReader();
     reader.onload = () => {
       if (typeof reader.result === "string") {
@@ -53,6 +57,8 @@ export function AiImportPanel({
     };
     reader.readAsDataURL(file);
   };
+
+  const modeHintKey = mode === "url" ? "hintUrl" : mode === "text" ? "hintText" : "hintImage";
 
   const handleImport = async () => {
     setLoading(true);
@@ -145,7 +151,10 @@ export function AiImportPanel({
 
   return (
     <Card className="space-y-5 p-5">
-      <OnboardingHint hintId="ai-import" text={t("hint")} />
+      <div className="flex items-start gap-2 rounded-lg border border-primary/25 bg-primary/8 px-3.5 py-2.5 text-xs text-foreground">
+        <Info className="mt-0.5 h-4 w-4 shrink-0 text-primary" />
+        <p className="leading-relaxed">{t(modeHintKey)}</p>
+      </div>
 
       <Tabs value={mode} onValueChange={(v) => setMode(v as "url" | "text" | "image")}>
         <TabsList>
@@ -182,12 +191,17 @@ export function AiImportPanel({
         </TabsContent>
 
         <TabsContent value="image" className="space-y-2">
-          <Label htmlFor="ai-screenshot-input">{t("imagePrompt")}</Label>
-          <Input
+          <Label htmlFor="ai-screenshot-input">{t("modeImage")}</Label>
+          <ImageDropzone
             id="ai-screenshot-input"
-            type="file"
             accept="image/jpeg,image/png,image/webp"
-            onChange={handleImageSelect}
+            prompt={t("imagePrompt")}
+            previewUrl={imageDataUrl || null}
+            previewAlt={t("modeImage")}
+            clearAriaLabel={tCommon("delete")}
+            onFile={handleImageFile}
+            onClear={() => setImageDataUrl("")}
+            onError={() => toast.error(tErrors("uploadFailed"))}
           />
         </TabsContent>
       </Tabs>

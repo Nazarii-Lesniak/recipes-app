@@ -66,8 +66,8 @@ function buildFileName(url: string, mimeType: string): string {
 export async function extractImageFileFromDataTransfer(
   dataTransfer: DataTransfer,
 ): Promise<File | null> {
-  if (dataTransfer.files && dataTransfer.files.length > 0) {
-    const file = dataTransfer.files[0];
+  const file = dataTransfer.files?.[0];
+  if (file) {
     const validation = validateImageFile(file);
     if (!validation.ok) {
       throw new Error(

@@ -227,13 +227,15 @@
     "duplicateWarning": "You appear to have already imported a recipe from this URL."
   },
   "aiImport": {
-    "hint": "Paste a recipe URL, Instagram/TikTok caption, or upload a screenshot — the form fills automatically.",
+    "hintUrl": "Paste a link from a recipe website or social media. A recipe from Instagram or TikTok must include both ingredients and preparation steps.",
+    "hintText": "Paste the full recipe text with ingredients and cooking steps — the form will fill in automatically.",
+    "hintImage": "Upload a screenshot or photo of the recipe. The image must contain not only the ingredients, but also the recipe instructions.",
     "modeUrl": "From URL",
     "modeText": "Text (Instagram / TikTok)",
     "modeImage": "Screenshot / Photo",
     "urlPlaceholder": "https://example.com/recipe...",
     "textPlaceholder": "Paste recipe text from post or caption...",
-    "imagePrompt": "Choose or drop a recipe screenshot",
+    "imagePrompt": "Choose or drag an image here",
     "submit": "Extract recipe",
     "parsing": "Extracting recipe...",
     "successJsonLd": "Extracted instantly via Schema.org (JSON-LD)!",
