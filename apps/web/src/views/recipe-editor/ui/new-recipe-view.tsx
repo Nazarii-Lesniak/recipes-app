@@ -43,7 +43,7 @@ export function NewRecipeView({
           <TabsTrigger value="ai">{t("tabAiImport")}</TabsTrigger>
         </TabsList>
 
-        <TabsContent value="manual">
+        <TabsContent value="manual" className="tab-content-animated">
           <RecipeForm
             categories={categories}
             initialValues={importedValues}
@@ -52,7 +52,7 @@ export function NewRecipeView({
           />
         </TabsContent>
 
-        <TabsContent value="ai">
+        <TabsContent value="ai" className="tab-content-animated">
           <AiImportPanel
             initialUrl={initialSharedUrl}
             initialText={initialSharedText}
