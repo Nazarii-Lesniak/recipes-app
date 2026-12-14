@@ -10,12 +10,15 @@ export default function RecipeDetailLoading() {
             <Skeleton className="h-6 w-20 rounded-full" />
           </div>
           <Skeleton className="h-10 w-3/4 rounded-md" />
-          <Skeleton className="h-20 w-full rounded-md" />
+          <Skeleton className="h-5 w-40 rounded-md" />
+          <Skeleton className="h-4 w-28 rounded-md" />
+          <Skeleton className="h-16 w-full rounded-md" />
           <Skeleton className="h-20 w-full rounded-xl" />
-          <div className="flex gap-2.5">
+          <div className="flex flex-wrap gap-2.5">
             <Skeleton className="h-10 w-32 rounded-md" />
-            <Skeleton className="h-10 w-40 rounded-md" />
             <Skeleton className="h-10 w-36 rounded-md" />
+            <Skeleton className="h-10 w-40 rounded-md" />
+            <Skeleton className="h-10 w-24 rounded-md" />
           </div>
         </div>
         <Skeleton className="aspect-[4/3] w-full rounded-2xl" />

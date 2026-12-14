@@ -18,6 +18,7 @@ import {
   DialogHeader,
   DialogTitle,
   Label,
+  Skeleton,
   Tabs,
   TabsContent,
   TabsList,
@@ -41,7 +42,11 @@ export function AdminModerationView({
   const [hideReason, setHideReason] = useState("");
   const [hardDeleteTarget, setHardDeleteTarget] = useState<ModerationQueueItem | null>(null);
 
-  const { data: queueData } = useQuery<{ items: ModerationQueueItem[] }>({
+  const {
+    data: queueData,
+    isLoading: isQueueLoading,
+    isFetching: isQueueFetching,
+  } = useQuery<{ items: ModerationQueueItem[] }>({
     queryKey: ["moderation-queue"],
     initialData: { items: initialQueue },
     queryFn: async () => {
@@ -51,7 +56,9 @@ export function AdminModerationView({
     },
   });
 
-  const { data: archiveData } = useQuery<{ items: ModerationQueueItem[] }>({
+  const { data: archiveData, isLoading: isArchiveLoading } = useQuery<{
+    items: ModerationQueueItem[];
+  }>({
     queryKey: ["admin-archive"],
     enabled: isAdmin,
     queryFn: async () => {
@@ -120,6 +127,20 @@ export function AdminModerationView({
   const queueItems = queueData?.items ?? [];
   const archiveItems = archiveData?.items ?? [];
 
+  const renderModerationSkeletons = () =>
+    ["m1", "m2", "m3"].map((id) => (
+      <Card key={id} className="flex flex-wrap items-center justify-between gap-4 p-4">
+        <div className="space-y-2">
+          <Skeleton className="h-6 w-56 rounded-md" />
+          <Skeleton className="h-3.5 w-28 rounded-md" />
+        </div>
+        <div className="flex gap-2">
+          <Skeleton className="h-9 w-24 rounded-md" />
+          <Skeleton className="h-9 w-24 rounded-md" />
+        </div>
+      </Card>
+    ));
+
   return (
     <main className="mx-auto w-full max-w-5xl space-y-6 px-4 py-8">
       <h1 className="font-editorial text-3xl font-bold">{t("title")}</h1>
@@ -136,8 +157,10 @@ export function AdminModerationView({
           ) : null}
         </TabsList>
 
-        <TabsContent value="queue" className="space-y-3">
-          {queueItems.length === 0 ? (
+        <TabsContent value="queue" className="space-y-3 tab-content-animated">
+          {(isQueueLoading || isQueueFetching) && !queueData ? (
+            renderModerationSkeletons()
+          ) : queueItems.length === 0 ? (
             <Card className="border-dashed p-10 text-center text-sm text-muted-foreground">
               {t("emptyQueue")}
             </Card>
@@ -172,8 +195,10 @@ export function AdminModerationView({
         </TabsContent>
 
         {isAdmin ? (
-          <TabsContent value="archive" className="space-y-3">
-            {archiveItems.length === 0 ? (
+          <TabsContent value="archive" className="space-y-3 tab-content-animated">
+            {isArchiveLoading ? (
+              renderModerationSkeletons()
+            ) : archiveItems.length === 0 ? (
               <Card className="border-dashed p-10 text-center text-sm text-muted-foreground">
                 {t("emptyArchive")}
               </Card>

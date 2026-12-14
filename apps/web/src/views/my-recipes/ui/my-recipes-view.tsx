@@ -8,6 +8,7 @@ import { toast } from "sonner";
 import { Link } from "@/core/i18n/navigation";
 import type { RecipeCardDto } from "@/entities/recipe/server/recipe-service";
 import { RecipeCard } from "@/entities/recipe/ui/recipe-card";
+import { RecipeCardSkeleton } from "@/entities/recipe/ui/recipe-card-skeleton";
 import { resolveClientErrorKey } from "@/shared/lib/error-messages";
 import {
   Button,
@@ -18,7 +19,6 @@ import {
   DialogFooter,
   DialogHeader,
   DialogTitle,
-  Skeleton,
   Tabs,
   TabsContent,
   TabsList,
@@ -99,7 +99,7 @@ export function MyRecipesView({ initialTab = "own" }: { initialTab?: MyTab }) {
       return (
         <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {["m1", "m2", "m3"].map((k) => (
-            <Skeleton key={k} className="h-72 rounded-lg" />
+            <RecipeCardSkeleton key={k} />
           ))}
         </div>
       );
@@ -150,13 +150,13 @@ export function MyRecipesView({ initialTab = "own" }: { initialTab?: MyTab }) {
           <TabsTrigger value="drafts">{t("tabDrafts")}</TabsTrigger>
         </TabsList>
 
-        <TabsContent value="own">
+        <TabsContent value="own" className="tab-content-animated">
           {renderGrid(data?.items ?? [], t("emptyOwn"), "/recipes/new", t("createCta"))}
         </TabsContent>
-        <TabsContent value="saved">
+        <TabsContent value="saved" className="tab-content-animated">
           {renderGrid(data?.items ?? [], t("emptySaved"), "/search", t("browseCta"))}
         </TabsContent>
-        <TabsContent value="drafts">
+        <TabsContent value="drafts" className="tab-content-animated">
           {renderGrid(data?.items ?? [], t("emptyDrafts"), "/recipes/new", t("createCta"))}
         </TabsContent>
       </Tabs>
