@@ -217,6 +217,10 @@ export function RecipeDetailView({
             ) : null}
           </div>
 
+          {saveCount > 0 ? (
+            <p className="text-sm text-muted-foreground">{t("savedCount", { count: saveCount })}</p>
+          ) : null}
+
           {recipe.description ? (
             <p className="text-base leading-relaxed text-muted-foreground">{recipe.description}</p>
           ) : null}
@@ -246,9 +250,7 @@ export function RecipeDetailView({
           <div className="flex flex-wrap gap-2.5">
             <Button onClick={handleToggleSave} variant={isSaved ? "secondary" : "outline"}>
               <Bookmark className={`h-4 w-4 ${isSaved ? "fill-current" : ""}`} />
-              <span>
-                {isSaved ? t("savedBookmark") : t("saveBookmark")} ({saveCount})
-              </span>
+              <span>{isSaved ? t("savedBookmark") : t("saveBookmark")}</span>
             </Button>
 
             <Button onClick={handleFork} variant="outline" disabled={forking}>
@@ -412,7 +414,7 @@ export function RecipeDetailView({
                       : ing.displayUnit;
 
                     return (
-                      <li key={itemKey} className="flex items-start gap-2.5 text-sm">
+                      <li key={itemKey} className="flex items-start text-sm">
                         <Checkbox
                           id={`ing-${itemKey}`}
                           checked={checked}
@@ -426,7 +428,7 @@ export function RecipeDetailView({
                         />
                         <label
                           htmlFor={`ing-${itemKey}`}
-                          className={`flex-1 cursor-pointer leading-snug ${checked ? "line-through text-muted-foreground" : ""}`}
+                          className="flex-1 cursor-pointer pl-2.5 leading-snug"
                         >
                           <span className="font-semibold tabular-nums">
                             {ing.formattedAmount ? `${ing.formattedAmount} ` : ""}
